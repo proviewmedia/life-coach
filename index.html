@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flourish — Your 30-Day Coaching Journey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --sage: #6B9A6F;
+  --sage-light: #A8C9AB;
+  --sage-pale: #EAF3EB;
+  --sage-dark: #3D6B41;
+  --cream: #FAF7F2;
+  --warm: #F3EDE1;
+  --warm2: #EBE3D4;
+  --text: #1A1A1A;
+  --text2: #4A4A4A;
+  --muted: #8A8178;
+  --gold: #B8852A;
+  --gold-light: #DFB96A;
+  --gold-pale: #FBF3E2;
+  --white: #FFFFFF;
+  --border: rgba(107,154,111,0.18);
+  --border2: rgba(0,0,0,0.07);
+  --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+  --shadow: 0 6px 32px rgba(61,107,65,0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+  --locked-bg: #F2F2F2;
+  --locked-text: #ADADAD;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--text); min-height: 100dvh; overflow-x: hidden; }
+
+/* ─── SCREENS ─── */
+.screen { display: none; flex-direction: column; }
+.screen.active { display: flex; }
+
+/* ─── ANIMATIONS ─── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes shimmer { 0%,100% { opacity:.4; } 50% { opacity:1; } }
+@keyframes bounce { 0%,60%,100% { transform:translateY(0); } 30% { transform:translateY(-7px); } }
+@keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.03); } }
+@keyframes celebrate { 0% { transform:scale(0.8); opacity:0; } 60% { transform:scale(1.08); } 100% { transform:scale(1); opacity:1; } }
+
+.anim-up { animation: fadeUp .7s ease both; }
+.anim-up-2 { animation: fadeUp .7s .1s ease both; }
+.anim-up-3 { animation: fadeUp .7s .2s ease both; }
+.anim-up-4 { animation: fadeUp .7s .3s ease both; }
+
+/* ─── TYPOGRAPHY ─── */
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+/* ─── SHARED COMPONENTS ─── */
+.btn {
+  display: block; width: 100%; padding: 17px;
+  border: none; border-radius: 14px; cursor: pointer;
+  font-family: 'DM Sans', sans-serif; font-size: 16px; font-weight: 600;
+  letter-spacing: .2px; transition: all .22s ease;
+}
+.btn-primary { background: linear-gradient(135deg, var(--sage), var(--sage-dark)); color: white; }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(61,107,65,.35); }
+.btn-primary:disabled { background: #C8C8C8; color: #888; transform: none; box-shadow: none; cursor: not-allowed; }
+.btn-ghost { background: transparent; color: var(--sage-dark); border: 1.5px solid var(--sage-light); }
+.btn-ghost:hover { background: var(--sage-pale); }
+.btn-sm { display: inline-block; width: auto; padding: 10px 22px; font-size: 14px; border-radius: 10px; }
+.btn-gold { background: linear-gradient(135deg, var(--gold), #8B5E14); color: white; }
+.btn-gold:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(184,133,42,.3); }
+
+.back-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255,255,255,.15); border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px; padding: 6px 14px 6px 10px;
+  color: rgba(255,255,255,.8); font-size: 13px; cursor: pointer;
+  margin-bottom: 20px; transition: all .2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.back-btn:hover { background: rgba(255,255,255,.25); color: white; }
+
+.pill {
+  display: inline-block; padding: 4px 12px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: .8px; text-transform: uppercase;
+}
+.pill-sage { background: var(--sage-pale); color: var(--sage-dark); }
+.pill-gold { background: var(--gold-pale); color: var(--gold); }
+.pill-muted { background: #EFEFEF; color: #999; }
+.pill-done { background: #E8F5E9; color: #2E7D32; }
+
+.section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 2.5px;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 14px;
+}
+
+.divider { height: 1px; background: var(--border2); margin: 24px 0; }
+
+.fixed-bar {
+  position: fixed; bottom: 70px; left: 0; right: 0;
+  padding: 14px 24px 16px;
+  background: linear-gradient(to top, var(--cream) 80%, transparent);
+  z-index: 50;
+}
+
+/* ─── BOTTOM NAV ─── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  height: 70px; background: rgba(255,255,255,.96);
+  border-top: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: space-around;
+  z-index: 100; backdrop-filter: blur(12px);
+}
+.nav-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; background: none; border: none; cursor: pointer; padding: 8px 18px; border-radius: 12px; transition: background .15s; flex: 1; }
+.nav-btn:hover { background: var(--warm); }
+.nav-btn .ni { font-size: 21px; color: var(--muted); transition: color .2s; }
+.nav-btn .nl { font-size: 10px; color: var(--muted); font-family: 'DM Sans', sans-serif; transition: color .2s; }
+.nav-btn.active .ni { color: var(--sage-dark); }
+.nav-btn.active .nl { color: var(--sage-dark); font-weight: 700; }
+
+/* ─── TYPING INDICATOR ─── */
+.typing { display: none; gap: 5px; align-items: center; height: 18px; }
+.typing span { width: 7px; height: 7px; background: var(--sage); border-radius: 50%; animation: bounce 1.3s infinite; }
+.typing span:nth-child(2) { animation-delay: .2s; }
+.typing span:nth-child(3) { animation-delay: .4s; }
+.typing.show { display: flex; }
+
+/* ─── COACH BUBBLE ─── */
+.coach-bubble {
+  background: linear-gradient(135deg, rgba(107,154,111,.1), rgba(184,133,42,.06));
+  border: 1.5px solid var(--sage-light);
+  border-radius: var(--radius); padding: 20px 22px; margin-bottom: 22px;
+  position: relative;
+}
+.coach-bubble::before {
+  content: '✦'; position: absolute; top: 0; left: 18px;
+  background: var(--cream); padding: 0 6px; font-size: 10px;
+  color: var(--sage); transform: translateY(-50%);
+}
+.coach-bubble .cb-label { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--sage-dark); font-weight: 700; margin-bottom: 8px; }
+.coach-bubble p { font-size: 15px; line-height: 1.75; color: var(--text2); }
+
+/* ─── PROGRESS RING ─── */
+.prog-ring { transform: rotate(-90deg); }
+.prog-ring-bg { fill: none; stroke: var(--border2); stroke-width: 4; }
+.prog-ring-fill { fill: none; stroke: var(--sage); stroke-width: 4; stroke-linecap: round; transition: stroke-dashoffset .8s ease; }
+
+/* ══════════════════════════════════════════
+   WELCOME SCREEN
+══════════════════════════════════════════ */
+#screen-welcome {
+  background: linear-gradient(160deg, #1E3320 0%, #2D4A30 45%, #4A7A4E 100%);
+  align-items: center; justify-content: center;
+  position: relative; overflow: hidden; padding: 48px 24px;
+  min-height: 100dvh; overflow-y: auto;
+}
+#screen-welcome::before {
+  content: ''; position: absolute; width: 600px; height: 600px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(184,133,42,.18) 0%, transparent 70%);
+  top: -180px; right: -180px; pointer-events: none;
+}
+#screen-welcome::after {
+  content: ''; position: absolute; width: 400px; height: 400px;
+  border-radius: 50%; background: radial-gradient(circle, rgba(107,154,111,.15) 0%, transparent 70%);
+  bottom: -100px; left: -100px; pointer-events: none;
+}
+.welcome-content { text-align: center; max-width: 420px; z-index: 2; }
+.welcome-mark {
+  width: 80px; height: 80px; margin: 0 auto 28px;
+  background: rgba(255,255,255,.1); border: 1.5px solid rgba(255,255,255,.2);
+  border-radius: 22px; display: flex; align-items: center; justify-content: center;
+  font-size: 36px; backdrop-filter: blur(8px);
+  animation: pulse 3s ease infinite;
+}
+.welcome-content h1 {
+  font-family: 'Cormorant Garamond', serif; font-size: 64px;
+  font-weight: 300; color: #fff; line-height: .95; letter-spacing: -2px;
+  margin-bottom: 10px;
+}
+.welcome-content .sub {
+  font-size: 12px; color: rgba(255,255,255,.5);
+  letter-spacing: 4px; text-transform: uppercase; margin-bottom: 28px;
+}
+.welcome-content .desc { font-size: 16px; color: rgba(255,255,255,.78); line-height: 1.75; margin-bottom: 44px; }
+.badge-row { display: flex; justify-content: center; gap: 10px; margin-bottom: 44px; flex-wrap: wrap; }
+.badge-row span {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 20px; padding: 6px 14px; font-size: 12px;
+  color: rgba(255,255,255,.75); backdrop-filter: blur(4px);
+}
+
+/* ══════════════════════════════════════════
+   NAME SCREEN
+══════════════════════════════════════════ */
+#screen-name {
+  background: var(--cream); align-items: center; justify-content: center;
+  padding: 48px 24px; min-height: 100dvh; overflow-y: auto;
+}
+.name-wrap { max-width: 400px; width: 100%; text-align: center; }
+.name-wrap .emoji { font-size: 52px; margin-bottom: 20px; display: block; }
+.name-wrap h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; margin-bottom: 10px; }
+.name-wrap .hint { font-size: 15px; color: var(--muted); margin-bottom: 36px; line-height: 1.6; }
+.name-wrap input {
+  width: 100%; padding: 17px 20px; border: 1.5px solid var(--border2);
+  border-radius: 14px; font-family: 'DM Sans', sans-serif; font-size: 18px;
+  text-align: center; background: white; color: var(--text); outline: none;
+  margin-bottom: 18px; transition: border-color .2s;
+}
+.name-wrap input:focus { border-color: var(--sage); }
+
+/* ══════════════════════════════════════════
+   AREAS SCREEN
+══════════════════════════════════════════ */
+#screen-areas { background: var(--cream); overflow-y: auto; }
+.areas-head {
+  background: linear-gradient(145deg, #1E3320, #3D6B41);
+  padding: 52px 24px 32px; color: white;
+}
+.areas-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 300; margin-bottom: 8px; }
+.areas-head p { color: rgba(255,255,255,.68); font-size: 15px; line-height: 1.6; }
+.areas-body { padding: 28px 20px 100px; }
+.area-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.area-tile {
+  background: white; border: 1.5px solid var(--border2);
+  border-radius: var(--radius); padding: 22px 16px; cursor: pointer;
+  transition: all .22s ease; position: relative; overflow: hidden;
+}
+.area-tile::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+  height: 3px; border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--area-color); opacity: 0; transition: opacity .2s;
+}
+.area-tile:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+.area-tile:hover::after { opacity: 1; }
+.area-tile.selected { border-color: var(--area-color); box-shadow: 0 0 0 2px var(--area-color); }
+.area-tile.selected::after { opacity: 1; }
+.tile-icon { font-size: 30px; margin-bottom: 10px; display: block; }
+.tile-name { font-size: 14px; font-weight: 700; margin-bottom: 4px; color: var(--text); }
+.tile-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+.tile-weeks { font-size: 11px; font-weight: 600; color: var(--area-color); margin-top: 8px; display: block; }
+
+/* ══════════════════════════════════════════
+   ASSESSMENT SCREEN
+══════════════════════════════════════════ */
+#screen-assessment { background: var(--cream); overflow-y: auto; }
+.assess-head {
+  background: white; padding: 52px 24px 22px;
+  border-bottom: 1px solid var(--border2); position: sticky; top: 0; z-index: 10;
+}
+.assess-head .step-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.assess-head .step-text { font-size: 12px; color: var(--muted); }
+.assess-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 26px; font-weight: 400; margin-bottom: 14px; line-height: 1.2; }
+.prog-bar { height: 5px; background: var(--warm2); border-radius: 5px; overflow: hidden; }
+.prog-fill { height: 100%; background: linear-gradient(to right, var(--sage), var(--gold)); border-radius: 5px; transition: width .5s ease; }
+
+.q-body { padding: 28px 24px 160px; }
+.q-text { font-size: 18px; font-weight: 400; line-height: 1.65; margin-bottom: 7px; }
+.q-sub { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 26px; }
+
+.scale-wrap { margin-bottom: 28px; }
+.scale-nums { display: flex; gap: 6px; justify-content: center; margin-bottom: 8px; }
+.sn {
+  width: 42px; height: 42px; border-radius: 11px;
+  border: 1.5px solid var(--border2); background: white;
+  font-size: 14px; font-weight: 500; color: var(--muted);
+  cursor: pointer; transition: all .15s; font-family: 'DM Sans', sans-serif;
+}
+.sn:hover { border-color: var(--sage); color: var(--sage); }
+.sn.sel { background: var(--sage-dark); border-color: var(--sage-dark); color: white; }
+.scale-labels { display: flex; justify-content: space-between; padding: 0 4px; }
+.scale-labels span { font-size: 11px; color: var(--muted); }
+
+.q-textarea {
+  width: 100%; min-height: 110px;
+  border: 1.5px solid var(--border2); border-radius: 14px;
+  padding: 14px 16px; font-family: 'DM Sans', sans-serif; font-size: 15px;
+  color: var(--text); background: white; resize: vertical;
+  outline: none; transition: border-color .2s; line-height: 1.65;
+}
+.q-textarea:focus { border-color: var(--sage); }
+
+/* ══════════════════════════════════════════
+   GOAL REVEAL SCREEN
+══════════════════════════════════════════ */
+#screen-goal {
+  background: linear-gradient(160deg, #1E3320 0%, #3D6B41 100%);
+  align-items: center; justify-content: center; padding: 48px 24px;
+  min-height: 100dvh; overflow-y: auto;
+}
+.goal-wrap { max-width: 440px; width: 100%; text-align: center; }
+.goal-wrap .goal-icon { font-size: 56px; margin-bottom: 24px; display: block; animation: celebrate .7s ease both; }
+.goal-wrap h2 { font-family: 'Cormorant Garamond', serif; font-size: 14px; font-weight: 400; color: rgba(255,255,255,.55); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 14px; }
+.goal-wrap .goal-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 300; color: white; line-height: 1.1; margin-bottom: 18px; }
+.goal-wrap .goal-desc { font-size: 15px; color: rgba(255,255,255,.75); line-height: 1.75; margin-bottom: 32px; }
+.month-timeline {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--radius); padding: 22px; margin-bottom: 32px;
+  backdrop-filter: blur(8px);
+}
+.timeline-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.timeline-row:last-child { margin-bottom: 0; }
+.timeline-week {
+  width: 54px; height: 36px; border-radius: 10px;
+  background: rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: rgba(255,255,255,.8); text-transform: uppercase;
+  letter-spacing: 1px; flex-shrink: 0;
+}
+.timeline-info { text-align: left; }
+.timeline-info strong { font-size: 14px; color: white; display: block; margin-bottom: 2px; }
+.timeline-info span { font-size: 12px; color: rgba(255,255,255,.55); }
+.timeline-row .week-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gold-light); flex-shrink: 0; margin-right: -4px;
+}
+
+/* ══════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════ */
+#screen-dashboard { background: var(--cream); overflow-y: auto; }
+.dash-head {
+  background: linear-gradient(145deg, #1E3320, #3D6B41);
+  padding: 52px 24px 28px; color: white;
+}
+.dash-greeting { font-size: 12px; color: rgba(255,255,255,.5); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+.dash-name-text { font-family: 'Cormorant Garamond', serif; font-size: 36px; font-weight: 300; margin-bottom: 20px; line-height: 1; }
+.dash-stats { display: flex; gap: 10px; }
+.ds {
+  background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.18);
+  border-radius: 14px; padding: 12px 16px; flex: 1; backdrop-filter: blur(8px);
+}
+.ds .dl { font-size: 10px; color: rgba(255,255,255,.55); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.ds .dv { font-size: 22px; font-weight: 700; color: white; }
+.ds .dv.small { font-size: 13px; font-weight: 500; margin-top: 2px; }
+
+.dash-body { padding: 24px 20px 140px; }
+
+/* Journey progress bar */
+.journey-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); padding: 20px 22px;
+  margin-bottom: 20px; box-shadow: var(--shadow-sm);
+}
+.jc-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.jc-title { font-size: 15px; font-weight: 700; }
+.jc-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.jc-pct { font-family: 'Cormorant Garamond', serif; font-size: 28px; font-weight: 400; color: var(--sage-dark); }
+.journey-track { height: 8px; background: var(--warm2); border-radius: 8px; overflow: hidden; }
+.journey-fill { height: 100%; background: linear-gradient(to right, var(--sage), var(--gold-light)); border-radius: 8px; transition: width 1s ease; }
+.week-dots { display: flex; gap: 8px; margin-top: 12px; }
+.wd {
+  flex: 1; height: 6px; border-radius: 6px; background: var(--warm2);
+  transition: background .4s;
+}
+.wd.done { background: var(--sage); }
+.wd.active { background: var(--gold-light); }
+
+/* Module cards */
+.module-stack { display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; }
+.mod-card {
+  background: white; border: 1.5px solid var(--border2);
+  border-radius: var(--radius); padding: 0; overflow: hidden;
+  cursor: pointer; transition: all .22s ease;
+  box-shadow: var(--shadow-sm);
+}
+.mod-card:hover:not(.locked) { transform: translateX(4px); box-shadow: var(--shadow); }
+.mod-card.locked { cursor: default; opacity: .6; }
+.mod-card-inner { display: flex; align-items: center; gap: 14px; padding: 16px 18px; }
+.mod-week-badge {
+  width: 46px; height: 46px; border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px; flex-shrink: 0;
+}
+.mod-info { flex: 1; min-width: 0; }
+.mod-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; color: var(--text); }
+.mod-meta { font-size: 12px; color: var(--muted); }
+.mod-arrow { font-size: 14px; color: var(--sage); }
+.mod-card.locked .mod-arrow { color: #CCC; font-size: 16px; }
+.mod-card.locked .mod-title { color: var(--locked-text); }
+.mod-progress-strip {
+  height: 4px; background: var(--warm2);
+}
+.mod-progress-fill { height: 100%; border-radius: 0 0 var(--radius) var(--radius); transition: width .6s ease; }
+
+/* Today's homework card */
+.hw-today {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); overflow: hidden;
+  margin-bottom: 24px; box-shadow: var(--shadow-sm);
+}
+.hw-today-head {
+  background: linear-gradient(to right, var(--sage), var(--sage-dark));
+  padding: 14px 18px; display: flex; align-items: center; gap: 10px;
+}
+.hw-today-head span { color: white; font-size: 14px; font-weight: 700; }
+.hw-today-head .hw-count { background: rgba(255,255,255,.25); border-radius: 20px; padding: 2px 10px; font-size: 11px; color: white; margin-left: auto; }
+.hw-row {
+  padding: 13px 18px; border-bottom: 1px solid var(--border2);
+  display: flex; align-items: flex-start; gap: 12px; cursor: pointer;
+  transition: background .15s;
+}
+.hw-row:last-child { border-bottom: none; }
+.hw-row:hover { background: var(--cream); }
+.hw-chk {
+  width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--sage-light);
+  flex-shrink: 0; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+  transition: all .2s;
+}
+.hw-chk.done { background: var(--sage); border-color: var(--sage); }
+.hw-label { font-size: 14px; line-height: 1.55; flex: 1; }
+.hw-label.done { text-decoration: line-through; color: var(--muted); }
+.hw-empty { padding: 20px 18px; font-size: 14px; color: var(--muted); font-style: italic; text-align: center; }
+
+/* Streak */
+.streak-banner {
+  background: linear-gradient(135deg, var(--gold), #7A5010);
+  border-radius: var(--radius); padding: 18px 20px;
+  display: flex; align-items: center; gap: 14px; margin-bottom: 24px;
+}
+.streak-banner .si { font-size: 38px; }
+.streak-banner h3 { font-size: 17px; font-weight: 700; color: #3B2800; }
+.streak-banner p { font-size: 12px; color: rgba(59,40,0,.7); margin-top: 2px; }
+
+/* ══════════════════════════════════════════
+   SESSION SCREEN
+══════════════════════════════════════════ */
+#screen-session { background: var(--cream); overflow-y: auto; }
+.sess-hero {
+  padding: 52px 24px 28px; color: white; position: relative; overflow: hidden;
+}
+.sess-hero::after { content: attr(data-bg-emoji); position: absolute; right: 16px; bottom: -16px; font-size: 110px; opacity: .13; pointer-events: none; }
+.sess-week-label { font-size: 11px; color: rgba(255,255,255,.55); letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 8px; }
+.sess-title { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 300; line-height: 1.15; margin-bottom: 10px; }
+.sess-intro { font-size: 14px; color: rgba(255,255,255,.72); line-height: 1.7; }
+.sess-body { padding: 26px 22px 220px; }
+
+.concept-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); padding: 22px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow-sm);
+}
+.concept-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 500; margin-bottom: 12px; color: var(--text); }
+.concept-card p { font-size: 15px; color: var(--text2); line-height: 1.8; margin-bottom: 12px; }
+.concept-card p:last-child { margin-bottom: 0; }
+.concept-card .callout {
+  background: var(--sage-pale); border-left: 3px solid var(--sage);
+  border-radius: 0 10px 10px 0; padding: 12px 16px;
+  margin: 12px 0; font-size: 14px; color: var(--sage-dark);
+  line-height: 1.65;
+}
+
+.reflect-card {
+  background: linear-gradient(135deg, rgba(107,154,111,.09), rgba(184,133,42,.06));
+  border: 1.5px solid var(--sage-light); border-radius: var(--radius);
+  padding: 22px; margin-bottom: 16px;
+}
+.reflect-card .rl { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--sage-dark); font-weight: 700; margin-bottom: 10px; }
+.reflect-card .rq { font-family: 'Cormorant Garamond', serif; font-size: 21px; font-weight: 400; font-style: italic; color: var(--text); margin-bottom: 14px; line-height: 1.45; }
+.reflect-card textarea { width: 100%; min-height: 95px; border: 1.5px solid var(--sage-light); border-radius: 12px; padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 14px; color: var(--text); background: rgba(255,255,255,.8); resize: vertical; outline: none; transition: border-color .2s; line-height: 1.65; }
+.reflect-card textarea:focus { border-color: var(--sage); }
+.reflect-card .char-hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+.reflect-required { font-size: 11px; color: #E57373; margin-top: 6px; display: none; }
+.reflect-required.show { display: block; }
+
+.hw-assign-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); padding: 20px 22px;
+  margin-bottom: 16px; box-shadow: var(--shadow-sm);
+}
+.hw-assign-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; }
+.hw-assign-card .hw-sub { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.hw-item-row {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--warm); border-radius: 10px;
+  padding: 11px 13px; margin-bottom: 8px;
+}
+.hw-item-row:last-child { margin-bottom: 0; }
+.hw-item-row .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); margin-top: 6px; flex-shrink: 0; }
+.hw-item-row span { font-size: 13px; line-height: 1.55; }
+
+.affirmation-card {
+  background: linear-gradient(145deg, #1E3320, #3D6B41);
+  border-radius: var(--radius); padding: 24px 22px;
+  margin-bottom: 16px; text-align: center;
+}
+.affirmation-card .afl { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,.45); margin-bottom: 14px; }
+.affirmation-card .aft { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; font-style: italic; color: rgba(255,255,255,.95); line-height: 1.4; }
+
+.completion-gate {
+  background: #FFF8E7; border: 1.5px solid var(--gold-light);
+  border-radius: 12px; padding: 13px 16px;
+  margin-bottom: 12px; text-align: center; display: none;
+}
+.completion-gate.show { display: block; }
+.completion-gate p { font-size: 13px; color: var(--text2); line-height: 1.55; }
+.completion-gate strong { color: var(--gold); }
+
+/* ══════════════════════════════════════════
+   JOURNAL
+══════════════════════════════════════════ */
+#screen-journal { background: var(--cream); overflow-y: auto; }
+.journal-head {
+  background: linear-gradient(145deg, #1E3320, #3D6B41);
+  padding: 52px 24px 28px; color: white;
+}
+.journal-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; margin-bottom: 6px; }
+.journal-head p { color: rgba(255,255,255,.6); font-size: 14px; }
+.journal-body { padding: 22px 20px 140px; }
+
+.compose-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); overflow: hidden;
+  margin-bottom: 22px; box-shadow: var(--shadow-sm);
+}
+.compose-top { padding: 14px 18px; border-bottom: 1px solid var(--border2); display: flex; align-items: center; justify-content: space-between; }
+.compose-date { font-size: 13px; color: var(--muted); }
+.prompt-btn { background: var(--gold-pale); border: none; border-radius: 20px; padding: 6px 14px; font-size: 12px; font-weight: 600; color: var(--gold); cursor: pointer; font-family: 'DM Sans', sans-serif; transition: background .2s; }
+.prompt-btn:hover { background: var(--gold-light); color: white; }
+.compose-area { width: 100%; min-height: 130px; border: none; padding: 16px 18px; font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--text); background: white; resize: none; outline: none; line-height: 1.75; }
+.compose-bottom { padding: 12px 18px; border-top: 1px solid var(--border2); display: flex; justify-content: flex-end; }
+
+.entry-item {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); padding: 18px 20px;
+  margin-bottom: 11px; cursor: pointer; transition: all .2s;
+  box-shadow: var(--shadow-sm);
+}
+.entry-item:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+.entry-date { font-size: 11px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 7px; }
+.entry-preview { font-family: 'Cormorant Garamond', serif; font-size: 17px; font-style: italic; line-height: 1.55; color: var(--text); }
+.entry-module-tag { display: inline-block; margin-top: 10px; background: var(--sage-pale); color: var(--sage-dark); font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 20px; }
+
+/* ══════════════════════════════════════════
+   PROGRESS SCREEN
+══════════════════════════════════════════ */
+#screen-progress { background: var(--cream); overflow-y: auto; }
+.prog-head {
+  background: linear-gradient(145deg, #1E3320, #3D6B41);
+  padding: 52px 24px 28px; color: white;
+}
+.prog-head h2 { font-family: 'Cormorant Garamond', serif; font-size: 38px; font-weight: 300; margin-bottom: 6px; }
+.prog-head p { color: rgba(255,255,255,.6); font-size: 14px; }
+.prog-body { padding: 22px 20px 140px; }
+
+.stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 26px; }
+.stat-box { background: white; border-radius: 14px; border: 1.5px solid var(--border2); padding: 16px 10px; text-align: center; box-shadow: var(--shadow-sm); }
+.stat-box .sv { font-family: 'Cormorant Garamond', serif; font-size: 34px; font-weight: 400; color: var(--sage-dark); }
+.stat-box .sl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+.transformation-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2); padding: 22px;
+  margin-bottom: 22px; box-shadow: var(--shadow-sm);
+}
+.transformation-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+.trans-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.trans-row:last-child { margin-bottom: 0; }
+.trans-area-icon { width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.trans-bar-wrap { flex: 1; }
+.trans-label { font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--text); }
+.trans-bar-bg { height: 7px; background: var(--warm2); border-radius: 7px; overflow: hidden; }
+.trans-bar-fill { height: 100%; border-radius: 7px; transition: width .8s ease; }
+.trans-pct { font-size: 12px; color: var(--muted); margin-left: 6px; }
+
+.achieve-list { margin-bottom: 22px; }
+.achieve-row {
+  background: white; border-radius: 14px;
+  border: 1.5px solid var(--border2); padding: 14px 18px;
+  display: flex; align-items: center; gap: 13px;
+  margin-bottom: 10px; box-shadow: var(--shadow-sm);
+}
+.achieve-icon { font-size: 26px; }
+.achieve-text h4 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.achieve-text p { font-size: 12px; color: var(--muted); }
+.achieve-locked { opacity: .4; }
+.achieve-locked .achieve-icon { filter: grayscale(1); }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%) translateY(-80px);
+  background: #1E3320; color: white; border-radius: 12px;
+  padding: 13px 22px; font-size: 14px; font-weight: 600;
+  z-index: 999; transition: transform .4s ease; white-space: nowrap;
+  box-shadow: 0 8px 32px rgba(0,0,0,.25);
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ─── WEEK GOAL CARD ─── */
+.week-goal-card {
+  background: white; border-radius: 14px;
+  border: 1.5px solid var(--border2);
+  padding: 16px 18px; margin-bottom: 14px;
+  display: flex; gap: 10px; align-items: flex-start;
+  box-shadow: var(--shadow-sm);
+}
+.wg-label { font-size: 12px; font-weight: 700; color: var(--sage-dark); margin-bottom: 5px; white-space: nowrap; }
+.wg-text { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+/* ─── SESSION HW CHECKLIST ─── */
+.hw-session-card {
+  background: white; border-radius: var(--radius);
+  border: 1.5px solid var(--border2);
+  overflow: hidden; margin-bottom: 14px;
+  box-shadow: var(--shadow-sm);
+}
+.hw-session-head {
+  background: linear-gradient(to right, var(--sage), var(--sage-dark));
+  padding: 13px 18px; display: flex; align-items: center; justify-content: space-between;
+}
+.hw-session-head span { color: white; font-size: 14px; font-weight: 700; }
+.hw-session-count {
+  background: rgba(255,255,255,.25); border-radius: 20px;
+  padding: 3px 11px; font-size: 12px; color: white; font-weight: 700;
+}
+.hw-session-note { padding: 10px 18px 0; font-size: 12px; color: var(--muted); font-style: italic; }
+.hw-sess-row {
+  display: flex; align-items: flex-start; gap: 13px;
+  padding: 13px 18px; border-bottom: 1px solid var(--border2);
+  cursor: pointer; transition: background .15s; user-select: none;
+}
+.hw-sess-row:last-child { border-bottom: none; }
+.hw-sess-row:hover { background: var(--cream); }
+.hw-sess-row:active { background: var(--warm); }
+.hw-sess-chk {
+  width: 24px; height: 24px; border-radius: 7px;
+  border: 2px solid var(--sage-light); flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 700; color: white;
+  transition: all .2s; margin-top: 1px;
+}
+.hw-sess-chk.done { background: var(--sage); border-color: var(--sage); }
+.hw-sess-lbl { font-size: 14px; line-height: 1.6; color: var(--text); flex: 1; padding-top: 2px; }
+.hw-sess-lbl.done { text-decoration: line-through; color: var(--muted); }
+
+</style>
+</head>
+<body>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════════
+     WELCOME
+══════════════════════════════════════════ -->
+<div id="screen-welcome" class="screen active">
+  <div class="welcome-content anim-up">
+    <div class="welcome-mark">🌿</div>
+    <h1>Flourish</h1>
+    <div class="sub">Your 30-Day Coaching Journey</div>
+    <p class="desc">A guided, ICF-certified coaching experience built to help you grow with intention — through reflection, weekly modules, daily practice, and real accountability.</p>
+    <div class="badge-row">
+      <span>📅 30 Days</span>
+      <span>📖 4 Modules</span>
+      <span>✍️ Journal</span>
+      <span>🔥 Streak Tracking</span>
+      <span>🤖 AI Coach</span>
+    </div>
+    <button class="btn btn-primary" style="max-width:320px;margin:0 auto;" onclick="go('screen-name')">Start My Journey</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     NAME
+══════════════════════════════════════════ -->
+<div id="screen-name" class="screen">
+  <div class="name-wrap anim-up" style="margin:auto;">
+    <span class="emoji">👋</span>
+    <h2>What's your name?</h2>
+    <p class="hint">Your journey is entirely personal. Everything here is built around you.</p>
+    <div style="padding:0 8px;">
+      <input type="text" id="name-input" placeholder="First name" maxlength="30" />
+      <button class="btn btn-primary" onclick="submitName()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     AREAS
+══════════════════════════════════════════ -->
+<div id="screen-areas" class="screen">
+  <div class="areas-head">
+    <button class="back-btn" onclick="go('screen-name')">← Back</button>
+    <h2>Choose Your Focus Area</h2>
+    <p>You'll spend 30 days going deep in one area. Pick the one calling to you most right now.</p>
+  </div>
+  <div class="areas-body">
+    <div class="area-grid" id="area-grid"></div>
+    <div style="margin-top:20px;">
+      <button class="btn btn-primary" id="area-confirm-btn" disabled onclick="confirmArea()">Continue with this area →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     ASSESSMENT
+══════════════════════════════════════════ -->
+<div id="screen-assessment" class="screen">
+  <div class="assess-head">
+    <div class="step-row">
+      <span class="pill pill-sage" id="q-pill">Question 1 of 8</span>
+      <span class="step-text" id="q-step-text">Baseline Check-In</span>
+    </div>
+    <h2 id="q-head-title">Understanding Your Starting Point</h2>
+    <div class="prog-bar"><div class="prog-fill" id="q-prog" style="width:12%"></div></div>
+  </div>
+  <div class="q-body" id="q-body"></div>
+  <div class="fixed-bar">
+    <button class="btn btn-primary" id="q-btn" onclick="nextQ()">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     GOAL REVEAL
+══════════════════════════════════════════ -->
+<div id="screen-goal" class="screen">
+  <div class="goal-wrap">
+    <span class="goal-icon" id="goal-icon">🌿</span>
+    <h2>Your 30-Day Transformation</h2>
+    <div class="goal-title serif" id="goal-title">Become Someone Who...</div>
+    <p class="goal-desc" id="goal-desc">Loading your personalized goal...</p>
+
+    <div class="month-timeline" id="month-timeline"></div>
+
+    <button class="btn btn-gold" onclick="launchDashboard()">Begin My 30-Day Journey →</button>
+    <p style="font-size:12px;color:rgba(255,255,255,.4);margin-top:14px;">Your progress is saved as you go</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     DASHBOARD
+══════════════════════════════════════════ -->
+<div id="screen-dashboard" class="screen">
+  <div class="dash-head">
+    <div class="dash-greeting">Good to see you,</div>
+    <div class="dash-name-text" id="dash-name-text">Friend</div>
+    <div class="dash-stats">
+      <div class="ds">
+        <div class="dl">Day</div>
+        <div class="dv" id="ds-day">1</div>
+      </div>
+      <div class="ds">
+        <div class="dl">Sessions</div>
+        <div class="dv" id="ds-sessions">0</div>
+      </div>
+      <div class="ds">
+        <div class="dl">Streak 🔥</div>
+        <div class="dv" id="ds-streak">1</div>
+      </div>
+      <div class="ds">
+        <div class="dl">Goal</div>
+        <div class="dv small" id="ds-area-label">—</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dash-body">
+    <!-- AI coach message -->
+    <div class="coach-bubble" id="dash-coach-bubble">
+      <div class="cb-label">Your Coach Says</div>
+      <div class="typing show" id="dash-typing"><span></span><span></span><span></span></div>
+      <p id="dash-coach-text" style="display:none"></p>
+    </div>
+
+    <!-- Journey progress -->
+    <div class="journey-card">
+      <div class="jc-top">
+        <div>
+          <div class="jc-title">Your 30-Day Journey</div>
+          <div class="jc-sub" id="jc-sub-text">Week 1 of 4</div>
+        </div>
+        <div class="jc-pct" id="jc-pct">0%</div>
+      </div>
+      <div class="journey-track"><div class="journey-fill" id="journey-fill" style="width:0%"></div></div>
+      <div class="week-dots" id="week-dots"></div>
+    </div>
+
+    <!-- Today's homework -->
+    <div class="section-label">TODAY'S PRACTICE</div>
+    <div class="hw-today" id="hw-today-card">
+      <div class="hw-today-head">
+        <span>📋</span>
+        <span>Active Assignments</span>
+        <span class="hw-count" id="hw-count-badge">0 / 0</span>
+      </div>
+      <div id="hw-today-list"></div>
+    </div>
+
+    <!-- Streak -->
+    <div class="streak-banner">
+      <div class="si">🔥</div>
+      <div>
+        <h3 id="streak-h3">Day 1 — Keep Going!</h3>
+        <p>Every session you complete builds the person you're becoming.</p>
+      </div>
+    </div>
+
+    <!-- Modules -->
+    <div class="section-label">YOUR CURRICULUM (4 MODULES · 30 DAYS)</div>
+    <div class="module-stack" id="module-stack"></div>
+  </div>
+
+  <div class="bottom-nav" id="dash-nav">
+    <button class="nav-btn active" onclick="switchTab('dashboard',this)"><span class="ni">🏠</span><span class="nl">Home</span></button>
+    <button class="nav-btn" onclick="switchTab('session')"><span class="ni">📖</span><span class="nl">Session</span></button>
+    <button class="nav-btn" onclick="switchTab('journal')"><span class="ni">✍️</span><span class="nl">Journal</span></button>
+    <button class="nav-btn" onclick="switchTab('progress')"><span class="ni">📊</span><span class="nl">Progress</span></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SESSION
+══════════════════════════════════════════ -->
+<div id="screen-session" class="screen">
+  <div class="sess-hero" id="sess-hero">
+    <button class="back-btn" onclick="switchTab('dashboard')">← Home</button>
+    <div class="sess-week-label" id="sess-week-label">Week 1 · Module 1</div>
+    <div class="sess-title serif" id="sess-title">Session Title</div>
+    <p class="sess-intro" id="sess-intro"></p>
+  </div>
+  <div class="sess-body" id="sess-body"></div>
+  <div class="fixed-bar" id="sess-fixed-bar">
+    <div class="completion-gate" id="completion-gate">
+      <p><strong>⚠️ Almost there!</strong> Write your reflection (20+ characters) and check off all assignments first.</p>
+    </div>
+    <button class="btn btn-primary" id="sess-complete-btn" onclick="completeSession()">Mark Session Complete ✓</button>
+  </div>
+
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="switchTab('dashboard')"><span class="ni">🏠</span><span class="nl">Home</span></button>
+    <button class="nav-btn active"><span class="ni">📖</span><span class="nl">Session</span></button>
+    <button class="nav-btn" onclick="switchTab('journal')"><span class="ni">✍️</span><span class="nl">Journal</span></button>
+    <button class="nav-btn" onclick="switchTab('progress')"><span class="ni">📊</span><span class="nl">Progress</span></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     JOURNAL
+══════════════════════════════════════════ -->
+<div id="screen-journal" class="screen">
+  <div class="journal-head">
+    <button class="back-btn" onclick="switchTab('dashboard')">← Home</button>
+    <h2 class="serif">Your Journal</h2>
+    <p>A private space for reflection. Everything written here is yours.</p>
+  </div>
+  <div class="journal-body">
+    <div class="compose-card">
+      <div class="compose-top">
+        <span class="compose-date" id="journal-date-label">Today</span>
+        <button class="prompt-btn" onclick="aiJournalPrompt()">✨ Get a Prompt</button>
+      </div>
+      <textarea class="compose-area" id="journal-compose" placeholder="What's on your mind today? How is your journey going..."></textarea>
+      <div class="compose-bottom">
+        <button class="btn btn-primary btn-sm" onclick="saveEntry()">Save Entry</button>
+      </div>
+    </div>
+    <div class="section-label">PAST ENTRIES</div>
+    <div id="entries-container"></div>
+  </div>
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="switchTab('dashboard')"><span class="ni">🏠</span><span class="nl">Home</span></button>
+    <button class="nav-btn" onclick="switchTab('session')"><span class="ni">📖</span><span class="nl">Session</span></button>
+    <button class="nav-btn active"><span class="ni">✍️</span><span class="nl">Journal</span></button>
+    <button class="nav-btn" onclick="switchTab('progress')"><span class="ni">📊</span><span class="nl">Progress</span></button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     PROGRESS
+══════════════════════════════════════════ -->
+<div id="screen-progress" class="screen">
+  <div class="prog-head">
+    <button class="back-btn" onclick="switchTab('dashboard')">← Home</button>
+    <h2 class="serif">Your Progress</h2>
+    <p>Watch who you're becoming, one session at a time.</p>
+  </div>
+  <div class="prog-body" id="prog-body"></div>
+  <div class="bottom-nav">
+    <button class="nav-btn" onclick="switchTab('dashboard')"><span class="ni">🏠</span><span class="nl">Home</span></button>
+    <button class="nav-btn" onclick="switchTab('session')"><span class="ni">📖</span><span class="nl">Session</span></button>
+    <button class="nav-btn" onclick="switchTab('journal')"><span class="ni">✍️</span><span class="nl">Journal</span></button>
+    <button class="nav-btn active"><span class="ni">📊</span><span class="nl">Progress</span></button>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════════════
+   STATE
+════════════════════════════════════════════ */
+const S = {
+  name: '',
+  area: null,
+  currentModule: 0,          // 0-3
+  completedModules: [],       // indices
+  reflections: {},            // moduleIdx -> text
+  hw: {},                     // `modIdx-hwIdx` -> bool
+  scaleAnswers: {},           // qIdx -> num
+  textAnswers: {},            // qIdx -> string
+  journalEntries: [],
+  streak: 1,
+  sessionsCompleted: 0,
+  dayNum: 1,
+  goalText: '',
+  goalDesc: '',
+};
+
+const STORAGE_KEY = 'flourish_v1';
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(S));
+  } catch(e) {}
+}
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    // Merge saved into S
+    Object.keys(saved).forEach(function(k) {
+      if (k in S) S[k] = saved[k];
+    });
+    return !!S.area; // return true if a journey was in progress
+  } catch(e) { return false; }
+}
+
+function clearState() {
+  try { localStorage.removeItem(STORAGE_KEY); } catch(e) {}
+  // Reset S to defaults
+  S.name = ''; S.area = null; S.currentModule = 0;
+  S.completedModules = []; S.reflections = {}; S.hw = {};
+  S.scaleAnswers = {}; S.textAnswers = {}; S.journalEntries = [];
+  S.streak = 1; S.sessionsCompleted = 0; S.dayNum = 1;
+  S.goalText = ''; S.goalDesc = '';
+}
+
+
+/* ════════════════════════════════════════════
+   AREAS DATA
+════════════════════════════════════════════ */
+const AREAS = {
+  mindset: {
+    id: 'mindset', label: 'Mindset & Confidence', icon: '🧠',
+    color: '#7B5EA7', bg: '#F3EFFE',
+    tagline: 'Build an unshakeable inner foundation.',
+    goalTitle: 'Think Like Someone Who Believes in Themselves',
+    goalDesc: 'Over 30 days, you will identify and dissolve the beliefs holding you back, develop a daily practice that rewires your brain for confidence, and show up as the most grounded version of yourself.',
+    weekLabels: ['Awareness', 'Rewiring', 'Practice', 'Embodiment'],
+    weekDesc: ['Map your mindset landscape', 'Challenge and replace limiting beliefs', 'Build daily rituals that reinforce growth', 'Integrate and own your transformation'],
+  },
+  career: {
+    id: 'career', label: 'Career & Purpose', icon: '💼',
+    color: '#3E7CB1', bg: '#EEF4FD',
+    tagline: 'Create a career that energizes you.',
+    goalTitle: 'Build a Career That Reflects Who You Actually Are',
+    goalDesc: 'Over 30 days, you will get crystal clear on your values and vision, identify and start removing the blocks in your way, and take consistent action toward work that genuinely fulfills you.',
+    weekLabels: ['Clarity', 'Vision', 'Obstacles', 'Momentum'],
+    weekDesc: ['Understand your career values and current reality', 'Design a compelling career vision', 'Identify and address your real blocks', 'Build weekly habits that move you forward'],
+  },
+  relationships: {
+    id: 'relationships', label: 'Relationships', icon: '💛',
+    color: '#C25B7A', bg: '#FDEEF2',
+    tagline: 'Build deeper, more nourishing connections.',
+    goalTitle: 'Create Relationships Rooted in Authenticity and Love',
+    goalDesc: 'Over 30 days, you will understand what you truly need in connection, learn to communicate with honesty and care, set boundaries that protect your energy, and open to deeper intimacy.',
+    weekLabels: ['Foundation', 'Communication', 'Boundaries', 'Intimacy'],
+    weekDesc: ['Understand what you really need in relationships', 'Learn communication that creates closeness', 'Set and hold boundaries with love', 'Open to genuine vulnerability and depth'],
+  },
+  health: {
+    id: 'health', label: 'Health & Wellness', icon: '🌿',
+    color: '#3E8E5F', bg: '#EAF3EB',
+    tagline: 'Build a body and life that feels alive.',
+    goalTitle: 'Live in a Body You Actually Feel Good In',
+    goalDesc: 'Over 30 days, you will tune into your body\'s real signals, build sustainable habits that stick, address sleep and stress as the foundation, and develop a nourishing relationship with your body.',
+    weekLabels: ['Awareness', 'Habits', 'Foundation', 'Nourishment'],
+    weekDesc: ['Listen to what your body is telling you', 'Design habits built to actually stick', 'Fix sleep and stress as your health base', 'Build a life-giving relationship with food and movement'],
+  },
+  finances: {
+    id: 'finances', label: 'Money & Finances', icon: '💰',
+    color: '#B8852A', bg: '#FBF3E2',
+    tagline: 'Build a real relationship with money.',
+    goalTitle: 'Take Back Control of Your Financial Life',
+    goalDesc: 'Over 30 days, you will uncover the hidden story driving your money decisions, get completely clear on your numbers, design your financial future with intention, and shift from scarcity to abundance.',
+    weekLabels: ['Your Story', 'Your Numbers', 'Your Future', 'Your Mindset'],
+    weekDesc: ['Uncover what money really means to you', 'Build total clarity on where you stand', 'Design a financial life with purpose', 'Adopt the abundance mindset that changes everything'],
+  },
+  purpose: {
+    id: 'purpose', label: 'Life Purpose', icon: '✨',
+    color: '#C47C5B', bg: '#FDF1EC',
+    tagline: 'Live a life that feels like yours.',
+    goalTitle: 'Find and Live Your Reason for Being',
+    goalDesc: 'Over 30 days, you will excavate your real values, discover your unique Ikigai, design daily rituals that align your life with your purpose, and begin living with deep intention every single day.',
+    weekLabels: ['Values', 'Ikigai', 'Design', 'Integration'],
+    weekDesc: ['Discover what you truly stand for', 'Find the intersection of passion, skill, and need', 'Design a life that reflects your purpose', 'Make intention a daily practice'],
+  },
+};
+
+/* ════════════════════════════════════════════
+   ASSESSMENT QUESTIONS (8 per area)
+════════════════════════════════════════════ */
+const QUESTIONS = {
+  mindset: [
+    { type:'scale', q:'How confident do you feel in your own abilities on a typical day?', sub:'1 = Very low confidence, 10 = Extremely confident' },
+    { type:'text', q:'Describe the self-critical thought you hear most often. Be specific.', sub:'This is private. Honesty unlocks real change.' },
+    { type:'scale', q:'How often do limiting beliefs stop you from taking action?', sub:'1 = Rarely, 10 = Almost constantly' },
+    { type:'text', q:'What do you think you\'re not capable of that you secretly wish you were?', sub:'Write the first thing that comes to mind.' },
+    { type:'scale', q:'How consistent is your relationship with yourself — are you your own ally or critic?', sub:'1 = My harshest critic, 10 = My greatest ally' },
+    { type:'scale', q:'How much does fear of failure drive (or stop) your decisions?', sub:'1 = It rarely affects me, 10 = It controls most of my choices' },
+    { type:'text', q:'Describe the version of yourself you most want to become. Don\'t hold back.', sub:'Paint the full picture.' },
+    { type:'scale', q:'How committed are you to doing real inner work over the next 30 days?', sub:'1 = Not sure yet, 10 = 100% committed' },
+  ],
+  career: [
+    { type:'scale', q:'How fulfilled do you feel in your current work or career path?', sub:'1 = Deeply unfulfilled, 10 = Completely fulfilled' },
+    { type:'text', q:'What does your ideal workday look like, in specific detail?', sub:'What time do you wake up, where are you, what are you doing?' },
+    { type:'scale', q:'How clear are you about your professional values and what you need from work?', sub:'1 = I have no idea, 10 = Crystal clear' },
+    { type:'text', q:'What is the biggest single thing holding you back professionally right now?', sub:'Be honest. This is where the work begins.' },
+    { type:'scale', q:'How balanced is your work-life equation at this moment?', sub:'1 = Completely out of balance, 10 = Very well balanced' },
+    { type:'scale', q:'How much courage are you willing to bring to career changes?', sub:'1 = I\'m not ready to rock the boat, 10 = I\'ll do what it takes' },
+    { type:'text', q:'Imagine your career 3 years from now — what are you doing and how does it feel?', sub:'Be specific and optimistic.' },
+    { type:'scale', q:'How ready are you to commit to 30 days of career coaching work?', sub:'1 = Still deciding, 10 = Absolutely ready' },
+  ],
+  relationships: [
+    { type:'scale', q:'How satisfied are you with the overall quality of your closest relationships?', sub:'1 = Very unsatisfied, 10 = Deeply satisfied' },
+    { type:'text', q:'Describe one relationship pattern you keep repeating that you\'d love to change.', sub:'Be honest — patterns don\'t change until they\'re named.' },
+    { type:'scale', q:'How well do you communicate your real needs and feelings to the people close to you?', sub:'1 = I rarely do, 10 = Very effectively and often' },
+    { type:'text', q:'What does your ideal close relationship look like? What is present that isn\'t in your life now?', sub:'Describe it fully.' },
+    { type:'scale', q:'How comfortable are you with vulnerability and emotional openness?', sub:'1 = I avoid it completely, 10 = I embrace it fully' },
+    { type:'scale', q:'How much quality time do you invest in your most important relationships?', sub:'1 = Very little, 10 = I make it a consistent priority' },
+    { type:'text', q:'Is there something you\'ve needed to say to someone — or ask for — that you haven\'t?', sub:'This doesn\'t need to leave your journal.' },
+    { type:'scale', q:'How committed are you to doing relationship work on yourself for 30 days?', sub:'1 = I\'m considering it, 10 = Completely committed' },
+  ],
+  health: [
+    { type:'scale', q:'How would you honestly rate your physical energy and vitality right now?', sub:'1 = Exhausted and depleted, 10 = Vibrant and energized' },
+    { type:'text', q:'What one health habit, if you built it, would change your life most significantly?', sub:'Think sleep, movement, food, stress, or something else entirely.' },
+    { type:'scale', q:'How consistent are you currently with positive health behaviors?', sub:'1 = Not at all consistent, 10 = Very consistent' },
+    { type:'text', q:'What has historically stopped you from maintaining healthy habits?', sub:'Be specific — vague answers produce vague insights.' },
+    { type:'scale', q:'How well are you currently managing stress in your daily life?', sub:'1 = Poorly — it runs me, 10 = I manage it very well' },
+    { type:'scale', q:'How good is your current sleep quality on average?', sub:'1 = Very poor, 10 = Excellent' },
+    { type:'text', q:'Describe what feeling truly well and healthy looks and feels like for you personally.', sub:'Don\'t describe a magazine cover — describe your reality.' },
+    { type:'scale', q:'How willing are you to commit to building real health habits over 30 days?', sub:'1 = I\'m not sure, 10 = Fully committed' },
+  ],
+  finances: [
+    { type:'scale', q:'How financially secure do you feel right now?', sub:'1 = Very insecure and anxious, 10 = Very secure and stable' },
+    { type:'text', q:'What was your earliest significant memory involving money? What did you learn from it?', sub:'This is where your money story begins.' },
+    { type:'scale', q:'How confident are you in managing your own finances — budgeting, saving, planning?', sub:'1 = Not confident at all, 10 = Very confident' },
+    { type:'text', q:'What is the financial situation you most want to create in the next 12 months?', sub:'Be specific — a number, a feeling, a reality.' },
+    { type:'scale', q:'How much does money anxiety affect your day-to-day mental health?', sub:'1 = It dominates my thoughts, 10 = I rarely think about it negatively' },
+    { type:'scale', q:'How honest are you currently being with yourself about your financial habits?', sub:'1 = I avoid looking at it, 10 = I\'m fully aware and honest' },
+    { type:'text', q:'Finish this sentence: "Money makes me feel..." and then explain why.', sub:'Follow the emotion all the way down.' },
+    { type:'scale', q:'How motivated are you to change your relationship with money over 30 days?', sub:'1 = Still deciding, 10 = More motivated than I\'ve ever been' },
+  ],
+  purpose: [
+    { type:'scale', q:'How clearly defined is your sense of life purpose right now?', sub:'1 = Completely lost, 10 = Absolutely clear' },
+    { type:'text', q:'What activities make you completely lose track of time? Describe them in detail.', sub:'Flow states are one of the clearest signals of purpose.' },
+    { type:'scale', q:'How aligned is your current life with what you actually value most?', sub:'1 = Completely misaligned, 10 = Living in full alignment' },
+    { type:'text', q:'Describe what living "on purpose" would look like for you — in your daily life, your work, your relationships.', sub:'Paint a specific picture.' },
+    { type:'scale', q:'How meaningful do you find your average day right now?', sub:'1 = Very little meaning, 10 = Deeply meaningful' },
+    { type:'scale', q:'How much of your current life was consciously chosen versus defaulted into?', sub:'1 = Almost everything was default, 10 = Almost everything was chosen' },
+    { type:'text', q:'If you lived for 5 more years — exactly as you are now — what would you regret most?', sub:'Let this question sit. Then write honestly.' },
+    { type:'scale', q:'How committed are you to designing a more purposeful life over the next 30 days?', sub:'1 = Still exploring, 10 = This is exactly what I need right now' },
+  ],
+};
+
+/* ════════════════════════════════════════════
+   CURRICULUM: 4 modules, ~1 week each
+   Each module requires: reflection (20+ chars)
+   AND all homework checked before unlocking next
+════════════════════════════════════════════ */
+const CURRICULUM = {
+  mindset: [
+    {
+      title: 'Mapping Your Mindset Landscape', emoji: '🗺️',
+      week: 'Week 1 · Days 1–7', color: '#7B5EA7', bg: '#F3EFFE',
+      goal: 'By the end of this week, you will have a clear map of your current thought patterns, the specific beliefs limiting you, and the exact inner critic voice you\'re working with.',
+      intro: 'You can\'t change what you can\'t see. Week 1 is entirely about awareness — understanding the specific thoughts, beliefs, and self-talk that have been running in your background. No judgment, just light.',
+      concepts: [
+        { h: 'The Inner Critic and Where It Came From', body: 'The inner critic is not your enemy. It\'s an old protective part of you that formed — often in childhood or a formative moment — to keep you safe. It learned to use self-criticism as a control mechanism: if I criticize myself first, I won\'t be blindsided by failure or rejection.\n\nThe problem is that this voice doesn\'t update. It often still speaks to you as if you\'re 12, telling you the same things it needed to say then. Your first job is not to silence it — it\'s to understand it.', callout: 'The thoughts you think most often become your default reality. But defaults can be changed.' },
+        { h: 'The Labeling Technique', body: 'Neuroscience research (particularly Lisa Feldman Barrett\'s work) shows that labeling a thought reduces its emotional intensity. Instead of "I\'m not good enough," the practice is: "I notice I\'m having the thought that I\'m not good enough."\n\nThis small linguistic shift creates distance. You are not the thought — you are the one noticing it. That space is where change lives.' },
+      ],
+      reflection: 'Describe your inner critic in detail. What does it say? When does it show up? What is it trying to protect you from?',
+      affirmation: 'I am not my thoughts. I am the awareness that observes them.',
+      homework: [
+        'For 7 days, write down every self-critical thought you notice — don\'t edit them',
+        'Identify the 3 self-critical thoughts that appear most often',
+        'For each of the 3, ask: "When did I first believe this?" and write your answer',
+        'Practice the labeling technique at least once daily: "I notice I\'m having the thought that..."',
+      ],
+    },
+    {
+      title: 'Challenging and Replacing Limiting Beliefs', emoji: '🔄',
+      week: 'Week 2 · Days 8–14', color: '#7B5EA7', bg: '#F3EFFE',
+      goal: 'By the end of this week, you will have identified your top limiting beliefs, examined the evidence for and against them, and created more empowering "bridge beliefs" to replace them.',
+      intro: 'Week 2 is where the real work begins. You\'ve mapped the landscape — now you start redrawing it. Limiting beliefs feel like facts but they\'re stories. This week you examine them like a scientist and start writing new ones.',
+      concepts: [
+        { h: 'Beliefs Are Not Facts', body: 'A limiting belief is a conclusion you drew about yourself or the world — often from incomplete evidence, and usually a long time ago. "I\'m not a natural leader." "Success requires suffering." "I\'m bad with money." These feel true because you\'ve thought them so many times they\'ve become automatic.\n\nThe CBT-based belief change process: (1) Identify the belief clearly. (2) Examine the evidence — what truly supports this? What contradicts it? (3) Find the origin. (4) Create a bridge belief — something more accurate and expansive that you can genuinely hold today.', callout: 'You don\'t jump from "I\'m terrible at relationships" to "I\'m a relationship expert." You find a bridge: "I\'m learning to be more present in relationships."' },
+        { h: 'Neuroplasticity and Repetition', body: 'Your brain forms new pathways through repetition. Every time you catch a limiting belief and consciously replace it with the bridge belief, you\'re literally building new neural connections. This is not metaphor — this is how the brain works.\n\nThe key is consistency over intensity. 5 minutes of intentional belief work daily for 21 days creates more change than an intense single session.' },
+      ],
+      reflection: 'Choose your single most powerful limiting belief. Walk through the full belief-change process: state it clearly, examine the evidence for and against it, find its origin, and write your bridge belief.',
+      affirmation: 'I choose thoughts that reflect who I am becoming, not who I was told I am.',
+      homework: [
+        'Write your top 5 limiting beliefs and rate how strongly you believe each (1–10)',
+        'For your #1 limiting belief, find 3 pieces of evidence that contradict it',
+        'Write a bridge belief for each of your top 3 limiting beliefs',
+        'Repeat your #1 bridge belief every morning and evening — write it in your journal',
+        'Track moments this week when you catch a limiting belief in real time',
+      ],
+    },
+    {
+      title: 'Building Daily Rituals That Rewire Your Brain', emoji: '☀️',
+      week: 'Week 3 · Days 15–21', color: '#7B5EA7', bg: '#F3EFFE',
+      goal: 'By the end of this week, you will have a morning and evening ritual that primes your nervous system for confidence, and you will have practiced it for 7 consecutive days.',
+      intro: 'Transformation doesn\'t happen in breakthroughs — it happens in the daily. Week 3 is about building the rituals that make growth inevitable. Not big, dramatic changes — small, consistent practices that compound.',
+      concepts: [
+        { h: 'Why Rituals Work', body: 'Rituals signal to your brain: this matters, pay attention. They reduce decision fatigue, activate intentional presence, and create consistency across good and bad days. Your nervous system thrives on predictable, positive routine.\n\nAn effective mindset ritual typically includes: (1) A grounding practice — breathwork, stillness, or movement. (2) A gratitude practice — specifically what you appreciate about yourself. (3) An intention — one word or phrase for how you want to show up. (4) Affirmations — bridge beliefs stated as current truth.' },
+        { h: 'The 10-Minute Morning Formula', body: 'Research on high-performance psychology (including work by Brendon Burchard and Hal Elrod) shows that a consistent 10-minute morning ritual produces measurable improvements in confidence, focus, and emotional regulation within 2 weeks.\n\nThe formula: 2 min breathwork → 3 min gratitude (include yourself) → 2 min intention-setting → 3 min affirmations/bridge beliefs. That\'s it. The magic is in not skipping.', callout: 'Consistency creates identity. When you do this daily, you begin to believe: "I am someone who takes care of their mind."' },
+      ],
+      reflection: 'Design your specific morning ritual step by step. What will you do, in what order, for how many minutes? What does it feel like to imagine doing this daily for 30 days?',
+      affirmation: 'How I begin each day shapes everything that follows.',
+      homework: [
+        'Design your 10-minute morning ritual and write it out as a specific protocol',
+        'Complete your morning ritual every day this week — track it in your journal',
+        'Design a 5-minute evening reflection: 3 wins, 1 learning, 1 intention for tomorrow',
+        'Complete your evening ritual every day this week',
+        'At the end of the week, write: how do you feel compared to 7 days ago?',
+      ],
+    },
+    {
+      title: 'Embodying Your New Identity', emoji: '🦋',
+      week: 'Week 4 · Days 22–30', color: '#7B5EA7', bg: '#F3EFFE',
+      goal: 'By the end of this week, you will be able to describe your new identity clearly, will have taken at least one action that your old self would not have taken, and will have created a maintenance plan for the months ahead.',
+      intro: 'Week 4 is about integration. You\'ve done the work — now it\'s time to own it. This final module is about stepping into the version of yourself you\'ve been building toward, and designing the structures that will carry this growth forward.',
+      concepts: [
+        { h: 'Identity Shift: From "Trying To" to "I Am"', body: 'The difference between people who sustain change and those who revert comes down to identity. "I\'m trying to be more confident" is a goal. "I am someone who believes in themselves" is an identity.\n\nJames Clear, in Atomic Habits, argues that all lasting behavior change is rooted in identity change. You don\'t achieve confidence by acting confident — you act confident because you believe you are a confident person. The question is no longer "what do I want to do?" but "who am I?"' },
+        { h: 'Designing Your Maintenance Architecture', body: 'Growth without structure fades. Your final task is to design what comes after 30 days. What daily practices will you keep? What weekly check-ins will you do? Who in your life can serve as an accountability partner?\n\nConsider: a monthly self-coaching session where you assess your mindset, review your bridge beliefs, and recommit to your rituals.', callout: 'You are not finishing. You are establishing a new baseline from which you grow further.' },
+      ],
+      reflection: 'Write a letter to your pre-journey self. What have you learned? What has shifted? What do you now believe about yourself that you didn\'t 30 days ago? What will you carry forward?',
+      affirmation: 'I am not who I was. I am who I am choosing to become.',
+      homework: [
+        'Write your new identity statement: "I am someone who..."  (3–5 sentences)',
+        'Take one concrete action this week that your old self would not have taken',
+        'Design your post-30-day maintenance plan: daily, weekly, monthly practices',
+        'Share one thing you\'ve learned about yourself with someone you trust',
+        'Write your final journal entry: your transformation in your own words',
+      ],
+    },
+  ],
+
+  career: [
+    {
+      title: 'Clarifying Your Career Values', emoji: '🧭',
+      week: 'Week 1 · Days 1–7', color: '#3E7CB1', bg: '#EEF4FD',
+      goal: 'By the end of this week, you will have identified your top 5 career values, understood which are present and absent in your current situation, and taken one small action toward alignment.',
+      intro: 'Career fulfillment is not about the right job title. It\'s about living your values at work. Week 1 is about getting radically honest about what you actually need from your professional life — before setting any goals.',
+      concepts: [
+        { h: 'Values Drive Fulfillment — Not Salary or Status', body: 'Studies on job satisfaction consistently show that value alignment is the strongest predictor of professional fulfillment — stronger than salary, title, or prestige. When your work aligns with what you genuinely value, motivation becomes intrinsic. You don\'t need willpower because you care.\n\nCommon career values include: autonomy, creativity, impact, security, intellectual challenge, human connection, leadership, growth, recognition, and contribution. Most people have 3–5 that are truly core.', callout: 'Your peak professional moments — the times you felt most alive at work — are windows directly into your values.' },
+        { h: 'The Peak Moments Method', body: 'Think of 3–5 moments in your career (or life) when you felt most energized, proud, or in flow. Write them down in detail. Then ask: what was present in each of these moments?\n\nDig past the surface. If "creativity" shows up, ask: what specifically about creativity matters to you? The freedom? The making? The recognition? That specificity is your actual value.' },
+      ],
+      reflection: 'Write down your top 5 career values and rate how present each one is in your current work (1–10). Which gap pains you most? What would it mean to close it?',
+      affirmation: 'My work is an expression of who I am, not just what I do.',
+      homework: [
+        'Write your top 5 career values with a one-sentence personal definition of each',
+        'Rate how present each value is in your current situation (1–10)',
+        'Identify the value with the biggest gap between its importance and its presence',
+        'Brainstorm 3 ways you could bring more of that value into your current situation',
+      ],
+    },
+    {
+      title: 'Designing Your Career Vision', emoji: '🎯',
+      week: 'Week 2 · Days 8–14', color: '#3E7CB1', bg: '#EEF4FD',
+      goal: 'By the end of this week, you will have a written, specific, emotionally resonant career vision for 3 years from now — and will have shared it with at least one person.',
+      intro: 'Without a compelling vision, you drift. Week 2 gives you a destination so clear and exciting that it reshapes how you spend your time and energy, starting now.',
+      concepts: [
+        { h: 'Visioning vs. Goal Setting', body: 'Goal setting is tactical: what do I want to accomplish? Visioning is expansive: who am I becoming and why does it matter? A powerful career vision connects your professional ambitions to your deepest motivations, your values, and your identity.\n\nThe most effective visions are: written in the present tense as if already true, sensory-rich (what do you see, hear, feel), emotionally compelling, and specific enough that you\'d know if you\'d arrived.' },
+        { h: 'Prototyping Before Committing', body: 'Stanford\'s Life Design Lab teaches that you don\'t find your ideal career — you prototype it. Before making any major career change, ask: "What\'s the smallest experiment I could run to test whether this is really what I want?"\n\nAn informational interview. A 30-day side project. A weekend course. Real data from small experiments is infinitely more valuable than theory.', callout: 'Write your vision as: "It\'s [date 3 years from now] and I am..." Then fill in every detail.' },
+      ],
+      reflection: 'Write your full career vision in the present tense, as if it\'s 3 years from now and you have arrived. Be specific, emotional, and ambitious. What are you doing? Where? With whom? How does it feel?',
+      affirmation: 'I am building a career that reflects who I truly am.',
+      homework: [
+        'Write your complete career vision (minimum 3 paragraphs) in present tense',
+        'Read your vision aloud to yourself every morning this week',
+        'Identify 3 people whose careers reflect some element of your vision',
+        'Reach out to one of them for a 20-minute informational conversation',
+        'Identify one small experiment you could run in the next 30 days to test your vision',
+      ],
+    },
+    {
+      title: 'Identifying and Removing Your Real Blocks', emoji: '🚧',
+      week: 'Week 3 · Days 15–21', color: '#3E7CB1', bg: '#EEF4FD',
+      goal: 'By the end of this week, you will have identified your top career blocks, correctly categorized them as internal or external, and taken one concrete action to address the most important one.',
+      intro: 'Week 3 asks the hardest question: what is actually in your way? Most career blocks are internal — fear, imposter syndrome, perfectionism — even when they feel external. This week changes that.',
+      concepts: [
+        { h: 'Internal vs. External Blocks', body: 'Career blocks fall into two types. External blocks include lack of credentials, network, experience, or market access. Internal blocks include fear of failure, imposter syndrome, perfectionism, fear of success, and people-pleasing.\n\nCoaching research consistently shows: even when clients believe their main block is external, further exploration almost always reveals a deeper internal one. External obstacles become solvable once internal ones are addressed.' },
+        { h: 'Imposter Syndrome and How to Work With It', body: 'Imposter syndrome — the persistent belief that you don\'t deserve your success and will soon be "found out" — affects an estimated 70% of people at some point. Research by Pauline Clance and Suzanne Imes shows it is especially prevalent among high achievers.\n\nThe antidote is not waiting until you feel ready. It is documenting evidence of your competence, reframing failure as data, and acting despite the feeling.', callout: 'You don\'t need to feel ready. You need to act ready and feel ready later.' },
+      ],
+      reflection: 'Describe your #1 career block in honest detail. Is it primarily internal or external? Where did it come from? What has it cost you? What would your career look like if this block were gone?',
+      affirmation: 'The path is clear. I have what I need to take the next step.',
+      homework: [
+        'List your top 3 career blocks and categorize each as internal or external',
+        'For your #1 internal block, identify its origin and write a reframe of it',
+        'For your #1 external block, identify one specific action that would reduce it',
+        'Take that action this week — send the email, make the call, do the thing',
+        'Document evidence of your competence: write 5 specific past accomplishments',
+      ],
+    },
+    {
+      title: 'Building Sustainable Career Momentum', emoji: '🚀',
+      week: 'Week 4 · Days 22–30', color: '#3E7CB1', bg: '#EEF4FD',
+      goal: 'By the end of this week, you will have a weekly career development system, a clear next milestone, and the habits in place to keep moving long after these 30 days end.',
+      intro: 'Vision without system is a dream. Week 4 builds the engine that keeps you moving — simple, repeatable weekly practices that compound your career growth over time.',
+      concepts: [
+        { h: 'The Weekly Career Ritual', body: 'The people who advance in their careers are rarely the most talented — they\'re the most consistent. A 30-minute weekly career ritual creates the discipline that separates dreamers from doers.\n\nThe ritual: (1) Review your career vision. (2) Identify this week\'s one most important career action. (3) Review what you said last week — did you do it? (4) Identify one person you should connect with. (5) Name one thing you\'re learning.' },
+        { h: 'Milestones Create Momentum', body: 'Break your 3-year vision into 90-day milestones. A 90-day horizon is short enough to feel urgent and long enough to create real change. Ask: "What is the most important thing I could accomplish in the next 90 days that would move me meaningfully closer to my vision?"\n\nWrite that milestone, tell someone, and build your weekly actions around it.', callout: 'The goal is not a perfect plan. The goal is enough direction to take the next right step — and enough accountability to actually take it.' },
+      ],
+      reflection: 'Write your most important 90-day career milestone. Then describe the weekly system you\'re committing to. How will you maintain momentum after these 30 days?',
+      affirmation: 'Every consistent action is an investment in the career I am building.',
+      homework: [
+        'Write your 90-day career milestone in specific, measurable terms',
+        'Design your weekly career ritual and schedule it as a recurring calendar block',
+        'Identify 3 people who can support your career journey — reach out to one',
+        'Set up a simple tracker: one career action per week for the next 12 weeks',
+        'Write a letter to yourself to open in 6 months: what do you hope you\'ll have done?',
+      ],
+    },
+  ],
+
+  relationships: [
+    {
+      title: 'The Foundation of Real Connection', emoji: '💛',
+      week: 'Week 1 · Days 1–7', color: '#C25B7A', bg: '#FDEEF2',
+      goal: 'By the end of this week, you will understand the four pillars of lasting connection, have assessed your key relationships honestly, and identified the one relationship you most want to transform.',
+      intro: 'All great relationships are built on the same foundation. Week 1 gives you the research-backed framework for what actually creates lasting, nourishing connection — and an honest look at where you are now.',
+      concepts: [
+        { h: 'The Four Pillars of Connection', body: 'Gottman Institute research — the gold standard in relationship science — identifies four core elements present in all thriving relationships: Trust (I know you have my back), Commitment (We are choosing this), Vulnerability (I can be fully myself with you), and Attunement (You really hear and see me).\n\nAny relationship — romantic, friendship, family, or professional — can be strengthened by consciously developing these four elements. And any relationship that lacks one will feel hollow regardless of how much time is spent together.' },
+        { h: 'Your Relationship With Yourself Comes First', body: 'Every external relationship pattern is first rehearsed internally. How you speak to yourself, how much you trust yourself, how vulnerable you allow yourself to be with yourself — all of this becomes the template for your external relationships.\n\nSelf-compassion researcher Dr. Kristin Neff found that individuals who practice self-compassion form significantly more secure and satisfying attachments with others.', callout: 'You cannot give to others what you have not given yourself. This journey begins inside.' },
+      ],
+      reflection: 'Choose 3 of your most important relationships and rate each one on the four pillars: Trust, Commitment, Vulnerability, and Attunement (1–10 each). Which relationship do you most want to work on and why?',
+      affirmation: 'I build relationships grounded in trust, honesty, and genuine care.',
+      homework: [
+        'Complete the 4-pillar assessment for your 3 most important relationships',
+        'Identify the one relationship you most want to deepen or heal this month',
+        'Write a paragraph about your relationship with yourself — honest, not critical',
+        'Have one distraction-free, phone-away conversation with someone you love this week',
+      ],
+    },
+    {
+      title: 'Communication That Creates Closeness', emoji: '💬',
+      week: 'Week 2 · Days 8–14', color: '#C25B7A', bg: '#FDEEF2',
+      goal: 'By the end of this week, you will have learned and practiced Nonviolent Communication, reflected on a past difficult conversation through this lens, and had one intentionally different conversation with someone important to you.',
+      intro: 'Most relationship pain is communication pain. Week 2 teaches you the most effective framework for speaking and listening in ways that genuinely bring people closer — even in difficult moments.',
+      concepts: [
+        { h: 'Nonviolent Communication (NVC)', body: 'Dr. Marshall Rosenberg\'s NVC framework transforms how we speak about difficult things. It has four steps:\n\n1. Observation — what I\'m seeing or hearing, without interpretation or judgment\n2. Feeling — the actual emotion I\'m experiencing\n3. Need — the underlying need behind the feeling\n4. Request — a specific, actionable, present-moment request\n\nExample: "When plans change last minute without notice (observation), I feel hurt (feeling) because reliability and connection matter deeply to me (need). Would you be willing to give me at least a few hours notice? (request)"', callout: 'The magic of NVC is that it speaks from your experience, not the other person\'s flaw. That changes everything.' },
+        { h: 'The Art of Being Truly Heard', body: 'Research shows people feel most connected not when they\'re given solutions but when they feel genuinely understood. The most powerful thing you can do in a conversation is reflect back what you\'ve heard before responding.\n\n"What I\'m hearing you say is..." creates more closeness than any advice ever will.' },
+      ],
+      reflection: 'Think of a recent difficult or unresolved conversation. Rewrite how it could have gone using the NVC framework (observation, feeling, need, request). What do you notice about the difference?',
+      affirmation: 'I speak with honesty, feel with openness, and listen with presence.',
+      homework: [
+        'Write out one difficult conversation you need to have using the NVC formula',
+        'Practice reflecting back before responding in at least 2 conversations this week',
+        'Before one important conversation this week, ask yourself: what do I actually need here?',
+        'Tell someone specific what you appreciate about them — in detail, not just "I appreciate you"',
+      ],
+    },
+    {
+      title: 'Boundaries as an Act of Love', emoji: '🛡️',
+      week: 'Week 3 · Days 15–21', color: '#C25B7A', bg: '#FDEEF2',
+      goal: 'By the end of this week, you will have identified where your boundaries are unclear, understand the difference between a wall and a boundary, and have communicated or reinforced one boundary in a real relationship.',
+      intro: 'Week 3 reframes everything you think you know about boundaries. They\'re not walls or rejection — they\'re the clearest expression of what you value and what you need to stay fully present in relationships.',
+      concepts: [
+        { h: 'What a Boundary Actually Is', body: 'A boundary is not about controlling other people\'s behavior. It\'s about being clear about what you will and won\'t participate in, and following through consistently.\n\nPeople with unclear boundaries often feel resentful, exhausted, and taken for granted. This resentment accumulates in relationships until it causes real damage. Clear, early boundaries prevent this — they keep you genuine rather than performative.' },
+        { h: 'The Wall vs. The Boundary', body: 'A wall is a protective defense that keeps everyone out — it\'s armor against hurt. A boundary is a clear, specific communication that protects your energy while staying open to connection.\n\nWalls say: "I\'m closing off." Boundaries say: "I care about this relationship enough to be honest about what I need."', callout: 'The magic phrase: "I care about our relationship and I need to be honest with you about something."' },
+      ],
+      reflection: 'Where in your life are you saying yes when you mean no? Describe one relationship where your boundary is unclear. What specifically do you need? How could you communicate it with honesty and care?',
+      affirmation: 'I honor myself and others by communicating my needs with love and clarity.',
+      homework: [
+        'List 3 places in your relationships where you\'re not honoring your own needs',
+        'Write out exactly how you would communicate one of these boundaries — practice it',
+        'Say no to one thing this week that conflicts with your values or energy',
+        'After setting or reinforcing a boundary, journal about how it felt',
+      ],
+    },
+    {
+      title: 'Opening to Deeper Intimacy', emoji: '🌊',
+      week: 'Week 4 · Days 22–30', color: '#C25B7A', bg: '#FDEEF2',
+      goal: 'By the end of this week, you will have taken at least one meaningful vulnerability step in an important relationship, have a clear understanding of your attachment patterns, and a maintenance plan for the connections that matter most.',
+      intro: 'Week 4 is the deepest work. Brené Brown\'s research is unambiguous: vulnerability is the birthplace of love, belonging, and joy. This week you take the step your relationships have been waiting for.',
+      concepts: [
+        { h: 'Why We Fear Vulnerability', body: 'We protect ourselves from vulnerability because we\'ve been hurt. Opening up and not being received, or being rejected at our most honest, creates deep wounds. So we learn to perform, manage impressions, and stay surface-level.\n\nBut the research is clear: every deep relationship is built through moments of authentic vulnerability. And the risk of staying closed is greater than the risk of opening — because isolation is its own kind of pain.' },
+        { h: 'Practical Vulnerability', body: 'Vulnerability doesn\'t require grand confessions. It\'s in small, consistent moments of honesty: saying "I\'ve been struggling lately" instead of "I\'m fine." Asking for what you need instead of waiting. Telling someone specifically what they mean to you.\n\nStart small and build trust through repetition.', callout: 'You don\'t have to be perfectly ready to be honest. You just have to be willing to try.' },
+      ],
+      reflection: 'Write a letter you may or may not send to someone important in your life. Say something true that you\'ve been holding back. Notice what it feels like to write it.',
+      affirmation: 'I am worthy of deep, genuine, reciprocal love.',
+      homework: [
+        'Share something real and personal with one person you trust this week',
+        'Ask someone important to you: "How are you really doing?" — then truly listen',
+        'Write about your attachment style and how it shows up in your relationships',
+        'Design a monthly relationship ritual: one intentional act of connection per month for each key relationship',
+        'Write your final entry: how have you grown in your relationship with yourself and others?',
+      ],
+    },
+  ],
+
+  health: [
+    {
+      title: 'Learning to Listen to Your Body', emoji: '🌿',
+      week: 'Week 1 · Days 1–7', color: '#3E8E5F', bg: '#EAF3EB',
+      goal: 'By the end of this week, you will have a clear energy audit, understand your top 3 health drains, and have taken one small action to add something nourishing to your daily life.',
+      intro: 'You\'ve been living in your body your whole life — but have you been listening to it? Week 1 is entirely about awareness. Before setting health goals, you need real data from your own lived experience.',
+      concepts: [
+        { h: 'The Mind-Body Connection Is Not Metaphor', body: 'Decades of research in psychoneuroimmunology (the science of how mind and body communicate) confirm they are not separate systems. Stress raises cortisol, which disrupts sleep, digestion, immune function, and hormonal balance. Chronic unaddressed emotion is stored in the body as tension, fatigue, and pain.\n\nConversely: movement elevates mood. Breathwork calms the nervous system. Rest restores cognitive function. Health coaching begins with listening to this conversation between your mind and body.' },
+        { h: 'The Energy Audit', body: 'Instead of starting with what to stop, start with an honest audit of your energy. For one week, track: What depletes you? What restores you? The answers will be more specific than "work is stressful" — they will be specific people, activities, foods, times of day, and environments.\n\nThis data is the foundation of everything else. Health change without self-knowledge is guesswork.', callout: 'True health is not the absence of illness. It is the presence of vitality. Ask not "what is wrong?" but "what does fully alive feel like for me?"' },
+      ],
+      reflection: 'Describe your current health honestly: your energy levels, your sleep, your relationship with food and movement, your stress. What is your body asking for most urgently?',
+      affirmation: 'I honor my body with the care, attention, and respect it deserves.',
+      homework: [
+        'Track your energy 3x daily for 7 days (morning, afternoon, evening) — rate 1–10',
+        'Write down your top 3 energy drains and your top 3 energy sources after 7 days',
+        'Add one nourishing thing this week: a walk, extra water, 8 hours of sleep, a stretch',
+        'At the end of the week, write: what did your body tell you this week that surprised you?',
+      ],
+    },
+    {
+      title: 'Building Habits That Actually Stick', emoji: '🔗',
+      week: 'Week 2 · Days 8–14', color: '#3E8E5F', bg: '#EAF3EB',
+      goal: 'By the end of this week, you will have designed one core health habit using the scientific habit formation framework, started it, and practiced it for 7 consecutive days.',
+      intro: 'Most health goals fail not because people lack willpower but because they don\'t understand how habits actually work. Week 2 gives you the science and a simple system that makes healthy behavior automatic.',
+      concepts: [
+        { h: 'The Habit Loop', body: 'Every habit operates on a loop: Cue → Craving → Response → Reward. James Clear\'s research shows that to build a new habit you need to make it: Obvious (clear cue), Attractive (desirable craving), Easy (simple response), and Satisfying (immediate reward).\n\nHabit stacking is the most reliable method: attach a new behavior to an existing anchor. "After I pour my morning coffee, I will take 10 deep breaths." The existing habit provides the cue.' },
+        { h: 'Start Embarrassingly Small', body: 'The number one mistake in habit building is starting too big. BJ Fogg\'s research at Stanford shows that tiny habits — ones that take 2 minutes or less — are far more effective than ambitious ones, because they get done consistently.\n\nConsistency creates identity. Every time you do your tiny habit, you cast a vote for being someone who does it. That identity becomes self-reinforcing.', callout: 'If you can\'t imagine doing it on your worst day — after a terrible day, exhausted, unmotivated — it\'s too big. Make it smaller.' },
+      ],
+      reflection: 'Choose one health habit you want to build. Apply the habit loop: what is the cue, craving, response, and reward? What existing behavior can you stack it onto? How will you make it small enough to be undeniable?',
+      affirmation: 'Every small healthy choice is a vote for the person I am becoming.',
+      homework: [
+        'Design your one core habit using the habit stack formula: "After [existing habit], I will [new habit]"',
+        'Make it 2 minutes or less — embarrassingly small',
+        'Do it every single day this week. Track it. No missed days.',
+        'At the end of the week, add a 2-minute expansion to the habit',
+        'Write: how does it feel to be someone who does this daily?',
+      ],
+    },
+    {
+      title: 'Sleep and Stress as Your Foundation', emoji: '😴',
+      week: 'Week 3 · Days 15–21', color: '#3E8E5F', bg: '#EAF3EB',
+      goal: 'By the end of this week, you will have a consistent sleep schedule, a wind-down ritual, and at least one reliable stress regulation technique that you\'ve practiced daily for 7 days.',
+      intro: 'No health habit survives chronic sleep deprivation and unmanaged stress. Week 3 goes to the foundation — because everything else you want to build depends on it.',
+      concepts: [
+        { h: 'Sleep Is a Superpower', body: 'Matthew Walker\'s comprehensive research shows that adults sleeping under 7 hours show measurable impairment across virtually every health dimension: immune function, hormone regulation, emotional resilience, cognitive performance, and cardiovascular health. There is no biological process not improved by sufficient sleep.\n\nYou cannot supplement, exercise, or medicate your way around chronic sleep deprivation. It is the non-negotiable foundation.' },
+        { h: 'The Stress Response and the Window You Have', body: 'Stress is not the enemy. Chronic, unprocessed stress is. Your nervous system needs a way to complete the stress cycle — to move activation through and out of the body. Research-supported methods: 20 minutes of vigorous movement, 5 minutes of deep breathing, physical connection, shaking, or crying.\n\nThe absence of a stress completion practice means activation accumulates in the body — leading to anxiety, fatigue, poor sleep, and physical illness.', callout: 'Sleep is not passive recovery. It is when your brain clears toxins, consolidates learning, and regulates emotion. It is active healing.' },
+      ],
+      reflection: 'Describe your current sleep and stress reality honestly. What is your biggest sleep obstacle? What is your biggest stressor and how do you currently respond to it? What would change if you solved one of these?',
+      affirmation: 'Rest is not laziness. Recovery is strength. I give my body what it needs.',
+      homework: [
+        'Set a consistent sleep and wake time — same every day including weekends — for 7 days',
+        'Create a 10-minute wind-down ritual: no screens for 30 min before bed, one calming activity',
+        'Track your sleep hours and next-day energy rating for 7 days',
+        'Practice one stress completion technique daily for 7 days (movement, breathwork, or physical connection)',
+        'Write: what changes when you prioritize sleep and stress recovery?',
+      ],
+    },
+    {
+      title: 'A Nourishing Relationship With Food and Movement', emoji: '🥗',
+      week: 'Week 4 · Days 22–30', color: '#3E8E5F', bg: '#EAF3EB',
+      goal: 'By the end of this week, you will have shifted from a restriction-based to an addition-based health mindset, built at least one joyful movement habit, and designed your post-30-day maintenance plan.',
+      intro: 'Week 4 closes the journey by healing your relationship with nourishment and movement — not through restriction or punishment, but through honest inquiry and the addition of things that genuinely feel good.',
+      concepts: [
+        { h: 'The Addition Mindset', body: 'Restriction-based approaches to food and fitness have a 95% failure rate over 2 years. Restriction activates a scarcity response in the brain, making forbidden things more desirable. It creates shame cycles, binge-restrict patterns, and a terrible relationship with your own body.\n\nThe addition mindset asks: "What can I add that nourishes me?" More water. More vegetables. More joyful movement. More sleep. When you crowd out with good things, unhelpful habits diminish naturally.' },
+        { h: 'Find Movement That You Actually Enjoy', body: 'Research consistently shows that exercise adherence is 87% higher when people are doing movement they actually enjoy versus movement they think they should do.\n\nThe question is not "what exercise is most effective?" The question is "what movement makes me feel alive?" Dancing, hiking, swimming, rock climbing, a sport — anything that moves your body and you\'d do regardless of health benefits.', callout: 'Your body is not a problem to be solved. It is a home to be tended with care and gratitude.' },
+      ],
+      reflection: 'Write honestly about your relationship with food and movement. Where does shame, restriction, or avoidance show up? What would a truly nourishing, sustainable relationship with your body look and feel like?',
+      affirmation: 'I nourish my body with food, movement, joy, and rest.',
+      homework: [
+        'Add one glass of water before anything else every morning — 7 days straight',
+        'Find one form of movement you genuinely enjoy — schedule it twice this week',
+        'Eat one meal this week with no screens, full attention, and real enjoyment',
+        'Write your post-30-day health maintenance plan: your non-negotiable daily habits',
+        'Write your final entry: describe the relationship with your body you are choosing going forward',
+      ],
+    },
+  ],
+
+  finances: [
+    {
+      title: 'Uncovering Your Money Story', emoji: '📖',
+      week: 'Week 1 · Days 1–7', color: '#B8852A', bg: '#FBF3E2',
+      goal: 'By the end of this week, you will have uncovered the core beliefs driving your financial behavior, traced them to their origin, and written at least one new, empowering money belief.',
+      intro: 'Before you touch a single number, you need to understand the story that\'s been running your financial life. This is where everything starts — and where most financial advice misses entirely.',
+      concepts: [
+        { h: 'Your Money Story Was Written Before You Were 12', body: 'Financial psychologists have found that most adults\' fundamental relationship with money is formed in early childhood. What you saw, heard, and felt about money in your family of origin — whether it caused constant stress, was never discussed, or felt abundant — created a blueprint that still runs in the background today.\n\nCommon money stories: "Money is hard to get." "Rich people are greedy." "I\'m just not good with money." "We don\'t talk about money." These scripts are not your fault — but they are your responsibility to examine.' },
+        { h: 'The Five Money Archetypes', body: 'Ken Honda\'s work identifies five primary relationships people have with money: The Saver (security-driven, may hoard or fear spending), The Spender (pleasure-driven, may avoid saving), The Avoider (anxiety-driven, avoids looking at finances), The Monk (believes money is corrupting), and the Amasser (equates money with worth or safety).\n\nNone is inherently bad. Understanding yours is the beginning of choice.', callout: 'The goal is not to be the person who never thinks about money. The goal is to have a conscious, chosen relationship with it.' },
+      ],
+      reflection: 'What is the money story you have been carrying? Describe in detail what money meant in your home growing up. What emotions did it carry? What beliefs did you form? How are those beliefs showing up in your financial life today?',
+      affirmation: 'I release inherited stories about money and choose to write my own.',
+      homework: [
+        'Write your earliest vivid money memory and the belief it created',
+        'List 5 money beliefs you hold — then mark each: empowering or limiting',
+        'Identify your primary money archetype and write how it shows up in your behavior',
+        'Write one new, specific, empowering money belief to replace your most limiting one',
+      ],
+    },
+    {
+      title: 'Total Financial Clarity', emoji: '📊',
+      week: 'Week 2 · Days 8–14', color: '#B8852A', bg: '#FBF3E2',
+      goal: 'By the end of this week, you will have a complete, honest picture of your income, expenses, debt, and savings — and have identified your single most impactful financial lever.',
+      intro: 'Many people avoid their finances because of fear. Week 2 makes it safe by removing judgment entirely. Clarity replaces anxiety. You cannot improve what you cannot see.',
+      concepts: [
+        { h: 'The Financial Snapshot', body: 'A financial snapshot requires four things: monthly net income, monthly fixed expenses (rent, subscriptions, commitments), monthly variable expenses (food, entertainment, personal), and total debt with interest rates.\n\nMost people who do this exercise for the first time report relief — even when the numbers are difficult. Knowledge, even uncomfortable knowledge, is less frightening than the fog of not knowing.' },
+        { h: 'The Values-Money Alignment Test', body: 'Once you have your snapshot, run a values test on your spending. Look at your last 30 days of expenses and ask: does this spending reflect what I actually value?\n\nMost people discover a significant gap between their stated values and their actual spending. This is not grounds for shame — it\'s data for decision-making.', callout: 'How you spend money is how you spend your time is how you spend your life. The numbers reveal your real priorities.' },
+      ],
+      reflection: 'After completing your financial snapshot, what surprises you? Where is there a gap between what you value and what you spend money on? What does looking at these numbers honestly feel like?',
+      affirmation: 'I face my finances with courage, clarity, and compassion.',
+      homework: [
+        'Write down your monthly income and every regular expense this week',
+        'Calculate your monthly surplus (income minus expenses) — with no judgment',
+        'Review your last 30 days of spending and identify the top 3 categories',
+        'Mark each major expense: aligned with my values or not?',
+        'Identify the single change that would improve your financial picture most',
+      ],
+    },
+    {
+      title: 'Designing Your Financial Future', emoji: '🏗️',
+      week: 'Week 3 · Days 15–21', color: '#B8852A', bg: '#FBF3E2',
+      goal: 'By the end of this week, you will have defined your financial freedom number, set one 90-day financial goal, and built one financial habit you\'ll maintain for the rest of the year.',
+      intro: 'A budget without a vision is just a constraint. Week 3 connects your financial choices to the life you actually want to build — giving every dollar a direction and a purpose.',
+      concepts: [
+        { h: 'The Freedom Number vs. Income Goals', body: 'Financial coaches distinguish between income targets and freedom targets. Your freedom number is the monthly passive income that would cover your essential lifestyle — the point at which work becomes a conscious choice, not a survival requirement.\n\nKnowing your freedom number makes every financial decision more intentional. Every dollar saved is not deprivation — it\'s a step toward genuine autonomy.' },
+        { h: 'The 90-Day Financial Goal', body: 'Long-term financial goals (retire in 30 years, buy a house in 10 years) are important but too distant to drive daily behavior. A 90-day financial goal is short enough to feel urgent and long enough to create real change.\n\nExamples: Save $1,500 for an emergency fund. Pay off one credit card. Track every dollar for 90 days. Increase income by $500/month. Build a specific, measurable 90-day target.', callout: 'Financial freedom is built one intentional decision at a time. The decisions you make this week are the foundation of your future.' },
+      ],
+      reflection: 'Calculate your monthly freedom number. Then write your 90-day financial goal in specific, measurable terms. What daily or weekly habit will move you toward it? What will you need to let go of?',
+      affirmation: 'I am building a financial life that creates freedom, not fear.',
+      homework: [
+        'Calculate your monthly freedom number: what does your essential lifestyle actually cost?',
+        'Set one specific 90-day financial goal with a number and a date',
+        'Automate one savings or debt payment this week — even $25 counts',
+        'Track every expense for the next 7 days',
+        'Tell one person your 90-day goal — accountability changes everything',
+      ],
+    },
+    {
+      title: 'Shifting to Abundance', emoji: '🌟',
+      week: 'Week 4 · Days 22–30', color: '#B8852A', bg: '#FBF3E2',
+      goal: 'By the end of this week, you will operate from abundance thinking in daily decisions, will have completed one generous financial act, and have a clear post-30-day financial system in place.',
+      intro: 'Scarcity thinking keeps you stuck regardless of your income. Week 4 is the final, most powerful shift — from a mindset of fear and lack to one of agency, expansion, and enough.',
+      concepts: [
+        { h: 'Scarcity vs. Abundance', body: 'Scarcity thinking says: "There\'s never enough," "I have to hoard," "If they win, I lose." Abundance thinking says: "I can create value," "There is enough," "My generosity returns to me."\n\nHarvard research by Sendhil Mullainathan shows that scarcity mindset literally narrows cognitive bandwidth — people in financial stress make measurably worse decisions not because of lower intelligence but because their minds are so occupied by scarcity that they have less mental bandwidth for everything else.' },
+        { h: 'Generosity as a Financial Practice', body: 'Counter-intuitively, one of the most powerful abundance practices is intentional generosity. Research consistently shows that acts of financial giving — even small ones — increase perceived financial wellbeing, decrease anxiety about money, and reinforce the belief that you have enough.\n\nThis is not about giving what you don\'t have. It\'s about practicing the feeling of sufficiency through intentional, voluntary sharing.', callout: '"Arigato money" — Ken Honda\'s concept of thanking money as it comes in and goes out — shifts your nervous system\'s relationship with financial transactions from fear to appreciation.' },
+      ],
+      reflection: 'Write about the areas of your financial life where you operate from scarcity. What does abundance actually look like for you — not a number, but a feeling, a daily reality? What would you do differently if you believed there was enough?',
+      affirmation: 'I am a good steward of money. Money flows to me and through me with purpose.',
+      homework: [
+        'Notice every time you think or say "I can\'t afford it" this week — reframe to "It\'s not my priority right now"',
+        'Do one intentional, voluntary generous act with money — any size',
+        'Write 5 specific ways you already have financial abundance in your life',
+        'Design your post-30-day financial system: what are your non-negotiable weekly money habits?',
+        'Write your final entry: what is your new relationship with money? What has changed?',
+      ],
+    },
+  ],
+
+  purpose: [
+    {
+      title: 'Excavating Your True Values', emoji: '✨',
+      week: 'Week 1 · Days 1–7', color: '#C47C5B', bg: '#FDF1EC',
+      goal: 'By the end of this week, you will have identified your 5 authentic core values (not inherited ones), understand where your life aligns or conflicts with them, and feel clear about what truly matters.',
+      intro: 'Values are your compass. Without knowing them deeply, every major decision is a guess. Week 1 is about discovering what you actually stand for — not what you were told to stand for.',
+      concepts: [
+        { h: 'Yours vs. Inherited', body: 'Many people carry values they never consciously chose. Family, religious tradition, culture, and social pressure install beliefs about what should matter — and those scripts run quietly in the background, shaping every choice.\n\nTrue values feel energizing and alive. When you\'re living them, you feel a deep rightness — a sense of integrity. When you violate them, even for good external reasons, you feel hollow. The distinction between "this matters to me" and "I think this should matter to me" is the entire game.' },
+        { h: 'The Peak Moments Method', body: 'Your authentic values are most visible in your peak moments — times of deep joy, meaning, pride, and aliveness. Think of 3–5 of your most meaningful experiences across your whole life. What was present in each one?\n\nDig past surface labels. If "family" appears, ask: what specifically about family matters here — is it belonging? Legacy? Unconditional love? Security? The deeper layer is the actual value.', callout: 'The goal is not a values list. The goal is a values compass — a felt sense of what truly guides you.' },
+      ],
+      reflection: 'List your top 5 values. For each, write one sentence describing what it specifically means to you — not the dictionary definition but your personal definition. Then ask honestly: did I choose these, or were they assigned to me?',
+      affirmation: 'I live by values I have consciously chosen and openly own.',
+      homework: [
+        'Use the peak moments method: describe 3 meaningful experiences and extract the values present',
+        'Write your top 5 values with your personal definition of each',
+        'Rate how much each value is present in your current daily life (1–10)',
+        'Identify the value with the biggest gap and write one action that would honor it this week',
+      ],
+    },
+    {
+      title: 'Your Ikigai: The Center of Everything', emoji: '🎌',
+      week: 'Week 2 · Days 8–14', color: '#C47C5B', bg: '#FDF1EC',
+      goal: 'By the end of this week, you will have fully mapped your Ikigai — where passion, skill, mission, and vocation intersect — and identified your most purpose-aligned direction.',
+      intro: 'Ikigai — the Japanese concept of "reason for being" — is one of the most powerful purpose frameworks in existence. Week 2 takes you through it completely, honestly, and deeply.',
+      concepts: [
+        { h: 'The Four Ikigai Questions', body: 'Ikigai lives at the intersection of four circles:\n\n1. What do I love? — What activities fill you with energy and joy?\n2. What am I good at? — What do you do exceptionally well, including things that feel natural?\n3. What does the world need? — What problems can you solve, what value can you genuinely offer?\n4. What can I be paid for? — What of the above can generate sustainable income or resources?\n\nWhere all four overlap is your Ikigai. Most people are strong in 2–3 areas. The work is discovering which gap to close.' },
+        { h: 'Living Without Ikigai', body: 'Research on the Okinawan concept shows that people who lack a clear ikigai report significantly higher rates of depression, meaninglessness, and physical illness. The Blue Zone research (Dan Buettner) identified ikigai as one of the key factors in the world\'s longest-lived populations.\n\nThis is not an abstract philosophical exercise. Purpose is a survival mechanism.', callout: 'You don\'t find your purpose like a treasure that was always there. You build it at the intersection of who you are and what the world needs.' },
+      ],
+      reflection: 'Map all four Ikigai circles as fully and honestly as you can. Where do they overlap? Where are the gaps? What does the center of your Ikigai look like right now — and what would it look like at its fullest?',
+      affirmation: 'I am uniquely built to offer something irreplaceable to the world.',
+      homework: [
+        'Write your full Ikigai map: answer all 4 questions with a minimum of 5 items each',
+        'Identify your top 3 natural strengths — then ask 3 people who know you well if they agree',
+        'Research 2 people or paths that seem to embody an element of your Ikigai',
+        'Write: what is the most purposeful direction your Ikigai points toward?',
+      ],
+    },
+    {
+      title: 'Designing a Life That Reflects Your Purpose', emoji: '🗺️',
+      week: 'Week 3 · Days 15–21', color: '#C47C5B', bg: '#FDF1EC',
+      goal: 'By the end of this week, you will have written a personal mission statement, designed one life experiment to test your purpose, and identified at least one commitment to let go of that is not aligned.',
+      intro: 'Purpose without design is a feeling. Week 3 translates your deepest why into the structure of your daily life — through your mission, your experiments, and the courageous act of letting go.',
+      concepts: [
+        { h: 'The Life Design Mindset', body: 'Stanford\'s Life Design Lab (Bill Burnett and Dave Evans) teaches that you don\'t find your life — you design it. This means:\n\n1. Accepting that there is no single "right" life waiting to be discovered\n2. Prototyping — running small, low-risk experiments rather than waiting for perfect clarity\n3. Reframing — seeing every situation as a design problem with multiple solutions\n\nThe most purpose-aligned people aren\'t those who found their calling — they\'re those who built it through intentional action.' },
+        { h: 'The Art of Letting Go', body: 'Living with purpose requires subtraction as much as addition. Every commitment that drains your energy, every obligation that conflicts with your values, every role you play out of habit rather than choice — these fill space that your purpose needs.\n\nThis doesn\'t mean abandoning responsibilities. It means bringing conscious evaluation to everything you\'re doing — and having the courage to re-negotiate what no longer serves.', callout: 'Your mission statement: "My purpose is to [unique contribution] so that [meaningful impact]." Write it today.' },
+      ],
+      reflection: 'Write your personal mission statement. Then identify one "life experiment" you could run in the next month — something small and low-risk that would test whether a purpose-aligned path feels right. What are you willing to let go of to make space for this?',
+      affirmation: 'I am the architect of a life that is genuinely mine.',
+      homework: [
+        'Write your personal mission statement and refine it until it feels genuinely true',
+        'Design one specific life experiment for this month: what, when, how, and what you\'ll learn',
+        'Identify one commitment, obligation, or habit to reduce or eliminate — it\'s taking space your purpose needs',
+        'Read your mission statement every day this week',
+        'Tell one person your mission statement and ask: does this sound like me?',
+      ],
+    },
+    {
+      title: 'Living with Intention, Every Day', emoji: '🧭',
+      week: 'Week 4 · Days 22–30', color: '#C47C5B', bg: '#FDF1EC',
+      goal: 'By the end of this week, you will have built a daily intention practice, integrated purpose into your ordinary moments, and designed a sustainable system for living purposefully long after these 30 days.',
+      intro: 'Purpose is not a destination. It\'s a daily practice. Week 4 brings everything together — giving you the rituals, structures, and mindsets to live with intention in the ordinary moments of every day.',
+      concepts: [
+        { h: 'Intention vs. To-Do Lists', body: 'A to-do list answers: what do I need to accomplish? An intention answers: who am I choosing to be? Daily intentions operate at the level of identity and presence — they shape how you move through the day, not just what you complete.\n\nResearch on conscious goal pursuit shows that people who set specific daily intentions are 2–3x more likely to act in alignment with their values than those with only general aspirations.' },
+        { h: 'The Integration Practice', body: 'The final skill is integration — learning to see your purpose in ordinary moments. Washing dishes with full presence. A conversation where you\'re genuinely there. A moment of beauty you let yourself receive.\n\nPurpose is not only in the grand gestures. It lives in the quality of your daily attention. The question is not just "what am I doing?" but "how am I being while I do it?"', callout: '"The present moment always will have been." This conversation, this day, this season — it is already yours. Inhabit it fully.' },
+      ],
+      reflection: 'Write a letter to yourself to open in one year. Describe who you are becoming. What has shifted in how you live and show up? What do you want the next year to be about? What will you not let yourself forget from these 30 days?',
+      affirmation: 'Every ordinary moment is an opportunity to live my purpose. I am exactly where I am meant to be.',
+      homework: [
+        'Write one daily intention each morning this week: how do I want to show up today?',
+        'At each day\'s end, ask: did I live my intention today? Write one line.',
+        'Design your post-30-day purpose maintenance: daily intention, weekly reflection, monthly review',
+        'Do one thing this week that is purely an expression of your purpose — with no other motivation',
+        'Write your final journal entry: the story of who you became in 30 days.',
+      ],
+    },
+  ],
+};
+
+/* ════════════════════════════════════════════
+   JOURNAL PROMPTS
+════════════════════════════════════════════ */
+const JP = {
+  mindset: ['What thought has been running in the background of your mind today?','Describe a moment this week when you surprised yourself.','What would you do if you knew the inner critic was simply wrong?','What is one thing you\'re still afraid to believe about yourself?'],
+  career: ['What does your ideal workday actually look like in specific detail?','What professional fear have you been quietly avoiding?','Who in your professional life inspires you and what specifically do you admire?','What would you do with your career if you could not fail?'],
+  relationships: ['When do you feel most seen and understood by another person?','What is something you\'ve been meaning to say to someone that remains unsaid?','Describe the feeling of being loved in the way you most need it.','What relationship pattern do you see in yourself that you\'re ready to change?'],
+  health: ['How does your body feel right now? Be specific and kind.','Describe a time you felt fully physically alive and energized.','What is your body asking for that you\'ve been ignoring?','What does "feeling well" mean to you beyond the absence of illness?'],
+  finances: ['What emotion comes up when you think about your financial future?','Describe what financial peace — not wealth, but peace — would feel like daily.','What is one financial habit you are genuinely proud of?','If money were no longer a constraint, what would change first about your life?'],
+  purpose: ['What would you regret most if your life stayed exactly as it is for 5 more years?','Describe the version of yourself you are becoming — in present tense.','What makes you feel most like yourself, most fully you?','If your life had a theme, what would it be and why?'],
+};
+
+/* ════════════════════════════════════════════
+   NAVIGATION
+════════════════════════════════════════════ */
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function switchTab(tab, btn) {
+  const map = { dashboard:'screen-dashboard', session:'screen-session', journal:'screen-journal', progress:'screen-progress' };
+  go(map[tab]);
+  setActiveNav(tab);
+  if (tab === 'journal') renderJournal();
+  if (tab === 'progress') renderProgress();
+  if (tab === 'session') renderSessionScreen();
+}
+
+function setActiveNav(tab) {
+  const tabIndex = { dashboard: 0, session: 1, journal: 2, progress: 3 };
+  const idx = tabIndex[tab];
+  // Update every bottom-nav in the DOM
+  document.querySelectorAll('.bottom-nav').forEach(function(nav) {
+    nav.querySelectorAll('.nav-btn').forEach(function(btn, i) {
+      btn.classList.toggle('active', i === idx);
+    });
+  });
+}
+
+function toast(msg, duration=3000) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), duration);
+}
+
+/* ════════════════════════════════════════════
+   NAME
+════════════════════════════════════════════ */
+function submitName() {
+  const v = document.getElementById('name-input').value.trim();
+  if (!v) return;
+  S.name = v;
+  saveState();
+  renderAreas();
+  go('screen-areas');
+}
+document.getElementById('name-input').addEventListener('keyup', e => { if(e.key==='Enter') submitName(); });
+
+/* ════════════════════════════════════════════
+   AREAS
+════════════════════════════════════════════ */
+function renderAreas() {
+  const g = document.getElementById('area-grid');
+  g.innerHTML = Object.values(AREAS).map(a => `
+    <div class="area-tile" id="tile-${a.id}" style="--area-color:${a.color}" onclick="selectArea('${a.id}')">
+      <span class="tile-icon">${a.icon}</span>
+      <div class="tile-name">${a.label}</div>
+      <div class="tile-desc">${a.tagline}</div>
+      <span class="tile-weeks" style="color:${a.color}">30-Day Journey →</span>
+    </div>
+  `).join('');
+}
+
+function selectArea(id) {
+  document.querySelectorAll('.area-tile').forEach(t => t.classList.remove('selected'));
+  document.getElementById(`tile-${id}`).classList.add('selected');
+  S.area = id;
+  saveState();
+  document.getElementById('area-confirm-btn').disabled = false;
+}
+
+function confirmArea() {
+  S.currentModule = 0;
+  S.completedModules = [];
+  S.reflections = {};
+  S.hw = {};
+  saveState();
+  renderAssessment();
+  go('screen-assessment');
+}
+
+/* ════════════════════════════════════════════
+   ASSESSMENT
+════════════════════════════════════════════ */
+let qIdx = 0;
+function renderAssessment() {
+  qIdx = 0;
+  S.scaleAnswers = {};
+  S.textAnswers = {};
+  renderQ();
+}
+
+function renderQ() {
+  const qs = QUESTIONS[S.area];
+  const q = qs[qIdx];
+  const total = qs.length;
+  const a = AREAS[S.area];
+
+  document.getElementById('q-pill').textContent = `Question ${qIdx+1} of ${total}`;
+  document.getElementById('q-step-text').textContent = a.weekLabels ? a.weekLabels[Math.floor(qIdx/(total/4))] : '';
+  document.getElementById('q-head-title').textContent = `${a.label} — Understanding You`;
+  document.getElementById('q-prog').style.width = ((qIdx+1)/total*100) + '%';
+
+  const body = document.getElementById('q-body');
+  if (q.type === 'scale') {
+    const sel = S.scaleAnswers[qIdx];
+    body.innerHTML = `
+      <div class="q-text">${q.q}</div>
+      <div class="q-sub">${q.sub}</div>
+      <div class="scale-wrap">
+        <div class="scale-nums">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button class="sn${sel===n?' sel':''}" onclick="pickScale(${n})">${n}</button>`).join('')}</div>
+        <div class="scale-labels"><span>Low</span><span>High</span></div>
+      </div>
+    `;
+  } else {
+    body.innerHTML = `
+      <div class="q-text">${q.q}</div>
+      <div class="q-sub">${q.sub}</div>
+      <textarea class="q-textarea" id="q-ta" placeholder="Write honestly — this is private and just for you..." rows="6">${S.textAnswers[qIdx]||''}</textarea>
+    `;
+  }
+}
+
+function pickScale(n) {
+  S.scaleAnswers[qIdx] = n;
+  document.querySelectorAll('.sn').forEach((b,i) => b.classList.toggle('sel', i+1===n));
+}
+
+function nextQ() {
+  const qs = QUESTIONS[S.area];
+  const q = qs[qIdx];
+  if (q.type === 'text') {
+    const v = document.getElementById('q-ta')?.value?.trim();
+    if (v) S.textAnswers[qIdx] = v;
+  } else {
+    if (!S.scaleAnswers[qIdx]) S.scaleAnswers[qIdx] = 5;
+  }
+  if (qIdx < qs.length - 1) { qIdx++; renderQ(); }
+  else { saveState(); showGoalReveal(); }
+}
+
+/* ════════════════════════════════════════════
+   GOAL REVEAL
+════════════════════════════════════════════ */
+function showGoalReveal() {
+  const a = AREAS[S.area];
+  const cur = CURRICULUM[S.area];
+  document.getElementById('goal-icon').textContent = a.icon;
+  document.getElementById('goal-title').textContent = a.goalTitle;
+  document.getElementById('goal-desc').textContent = a.goalDesc;
+
+  // Timeline
+  const tl = document.getElementById('month-timeline');
+  tl.innerHTML = cur.map((m,i) => `
+    <div class="timeline-row">
+      <div class="timeline-week">${['Wk 1','Wk 2','Wk 3','Wk 4'][i]}</div>
+      <div class="timeline-info">
+        <strong>${m.title}</strong>
+        <span>${a.weekLabels[i]}: ${a.weekDesc[i]}</span>
+      </div>
+    </div>
+  `).join('');
+
+  go('screen-goal');
+}
+
+function launchDashboard() {
+  saveState();
+  setupDashboard();
+  go('screen-dashboard');
+  loadCoachMsg();
+}
+
+/* ════════════════════════════════════════════
+   DASHBOARD
+════════════════════════════════════════════ */
+function setupDashboard() {
+  const a = AREAS[S.area];
+  document.getElementById('dash-name-text').textContent = S.name;
+  document.getElementById('ds-day').textContent = S.dayNum;
+  document.getElementById('ds-sessions').textContent = S.sessionsCompleted;
+  document.getElementById('ds-streak').textContent = S.streak;
+  document.getElementById('ds-area-label').textContent = a.label;
+  document.getElementById('streak-h3').textContent = `Day ${S.streak} Streak — Keep Going!`;
+
+  // Journey progress
+  const total = 4;
+  const done = S.completedModules.length;
+  const pct = Math.round((done/total)*100);
+  document.getElementById('jc-pct').textContent = pct + '%';
+  document.getElementById('journey-fill').style.width = pct + '%';
+  const curWeek = Math.min(4, S.currentModule + 1);
+  document.getElementById('jc-sub-text').textContent = `Week ${curWeek} of 4 · ${CURRICULUM[S.area][S.currentModule]?.week || 'Complete'}`;
+
+  // Week dots
+  const dotsEl = document.getElementById('week-dots');
+  dotsEl.innerHTML = [0,1,2,3].map(i => {
+    const cls = S.completedModules.includes(i) ? 'done' : (i === S.currentModule ? 'active' : '');
+    return `<div class="wd ${cls}" title="Week ${i+1}"></div>`;
+  }).join('');
+
+  renderModuleStack();
+  renderTodayHW();
+}
+
+function renderModuleStack() {
+  const cur = CURRICULUM[S.area];
+  const el = document.getElementById('module-stack');
+  el.innerHTML = cur.map((m, i) => {
+    const done = S.completedModules.includes(i);
+    const active = i === S.currentModule;
+    const locked = i > S.currentModule;
+    const pct = done ? 100 : (active ? getModuleProgress(i) : 0);
+
+    return `
+      <div class="mod-card ${locked?'locked':''}" onclick="${locked?'showLockedMsg()':'openModule('+i+')'}">
+        <div class="mod-card-inner">
+          <div class="mod-week-badge" style="background:${locked?'#F0F0F0':AREAS[S.area].bg}">
+            ${locked ? '🔒' : (done ? '✅' : m.emoji)}
+          </div>
+          <div class="mod-info">
+            <div class="mod-title">${m.title}</div>
+            <div class="mod-meta">${m.week} · ${done?'Completed':(active?'In Progress':'Locked')}</div>
+          </div>
+          <span class="mod-arrow">${locked?'🔒':(done?'↩':'→')}</span>
+        </div>
+        ${!locked ? `<div class="mod-progress-strip"><div class="mod-progress-fill" style="width:${pct}%;background:${AREAS[S.area].color}"></div></div>` : ''}
+      </div>
+    `;
+  }).join('');
+}
+
+function getModuleProgress(idx) {
+  const mod = CURRICULUM[S.area][idx];
+  const totalHW = mod.homework.length;
+  const doneHW = mod.homework.filter((_,hi) => S.hw[`${idx}-${hi}`]).length;
+  const hasReflection = (S.reflections[idx] || '').length >= 20;
+  const items = totalHW + 1; // +1 for reflection
+  const completedItems = doneHW + (hasReflection ? 1 : 0);
+  return Math.round((completedItems / items) * 100);
+}
+
+function renderTodayHW() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const listEl = document.getElementById('hw-today-list');
+  const doneCount = mod.homework.filter(function(_,i){ return S.hw[S.currentModule+'-'+i]; }).length;
+  var badge = document.getElementById('hw-count-badge');
+  if (badge) badge.textContent = doneCount + ' / ' + mod.homework.length;
+
+  if (S.completedModules.includes(S.currentModule)) {
+    listEl.innerHTML = '<div class="hw-empty">All assignments complete for Week ' + (S.currentModule+1) + '. Open the next module!</div>';
+    return;
+  }
+
+  var rows = '';
+  mod.homework.forEach(function(hw, i) {
+    var key = S.currentModule + '-' + i;
+    var done = !!S.hw[key];
+    rows += '<div class="hw-row" data-key="' + key + '">'
+          + '<div class="hw-chk ' + (done?'done':'') + '">' + (done?'&#10003;':'') + '</div>'
+          + '<div class="hw-label ' + (done?'done':'') + '">' + hw + '</div>'
+          + '</div>';
+  });
+  listEl.innerHTML = rows;
+
+  listEl.querySelectorAll('.hw-row').forEach(function(row) {
+    row.addEventListener('click', function() {
+      toggleHW(this.getAttribute('data-key'));
+    });
+  });
+}
+
+function toggleHW(key) {
+  S.hw[key] = !S.hw[key];
+  saveState();
+  renderTodayHW();
+  renderModuleStack();
+}
+
+function showLockedMsg() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const reflectionDone = (S.reflections[S.currentModule] || '').length >= 20;
+  const hwDone = mod.homework.every((_,i) => S.hw[`${S.currentModule}-${i}`]);
+  let msg = '🔒 Complete the current module first.';
+  if (!reflectionDone) msg = '✍️ Write your reflection in the current session to unlock the next module.';
+  else if (!hwDone) msg = '📋 Complete all assignments in the current module first.';
+  toast(msg, 4000);
+}
+
+function openModule(idx) {
+  S.currentModule = idx;
+  renderSessionScreen();
+  switchTab('session');
+}
+
+/* ════════════════════════════════════════════
+   COACH MESSAGE
+════════════════════════════════════════════ */
+function loadCoachMsg() {
+  const txtEl = document.getElementById('dash-coach-text');
+  const typEl = document.getElementById('dash-typing');
+
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const a = AREAS[S.area];
+  const week = S.currentModule + 1;
+
+  const msgs = {
+    mindset: [
+      `${S.name}, the inner work you're doing in week ${week} is the kind most people avoid their whole lives. That's exactly why it changes everything.`,
+      `${S.name}, your mind is the most powerful tool you have. This week you're learning to use it intentionally — that's a skill that compounds for life.`,
+      `${S.name}, every belief you examine this week is a weight you're choosing to set down. Keep going.`,
+      `${S.name}, the version of you that completes this journey will look back at this moment and feel grateful you showed up today.`,
+    ],
+    career: [
+      `${S.name}, clarity about what you want is the beginning of everything. The work you're doing in week ${week} is building that foundation.`,
+      `${S.name}, most people spend their whole career reacting. You're learning to be intentional. That's a rare and powerful thing.`,
+      `${S.name}, the gap between where you are and where you want to be closes one intentional action at a time. Take one today.`,
+      `${S.name}, your career vision isn't just a goal — it's a compass. Every decision this week gets easier when you know where you're headed.`,
+    ],
+    relationships: [
+      `${S.name}, the quality of your relationships is the quality of your life. Week ${week} is about building the skills that make deep connection possible.`,
+      `${S.name}, being truly known by another person starts with knowing yourself. The reflection work you're doing now changes how you show up for everyone.`,
+      `${S.name}, honest communication is one of the rarest and most valuable things a person can offer. You're building that capacity right now.`,
+      `${S.name}, the relationships you're growing toward take courage. You're showing up for that. It matters.`,
+    ],
+    health: [
+      `${S.name}, your body is keeping score of everything — rest, movement, stress, nourishment. Week ${week} is about listening to what it's been trying to tell you.`,
+      `${S.name}, the habits you're building this week aren't about perfection. They're about showing up consistently. That's what changes your health for good.`,
+      `${S.name}, energy is everything. What you build in week ${week} creates more of it — for your work, your relationships, your whole life.`,
+      `${S.name}, taking care of your body is one of the most profound acts of self-respect there is. You're practicing that today.`,
+    ],
+    finances: [
+      `${S.name}, most people never look honestly at their relationship with money. You're doing that work in week ${week}. That takes real courage.`,
+      `${S.name}, financial clarity isn't about restriction — it's about freedom. Every step you take this week is a step toward choices that are truly yours.`,
+      `${S.name}, the story you carry about money shapes every financial decision you make. Changing that story changes everything downstream.`,
+      `${S.name}, wealth isn't just a number. It's a sense of agency over your own life. Week ${week} is building exactly that.`,
+    ],
+    purpose: [
+      `${S.name}, most people drift through life without ever asking why. You're asking — and that question, held seriously, changes everything.`,
+      `${S.name}, your purpose isn't something you find. It's something you build at the intersection of who you are and what the world needs. Week ${week} is mapping that intersection.`,
+      `${S.name}, a life lived with intention feels fundamentally different from one lived on autopilot. You're choosing intention. That choice compounds.`,
+      `${S.name}, the work you're doing in week ${week} isn't abstract. It shows up in how you spend your Tuesday. In what you say yes and no to. In who you become.`,
+    ],
+  };
+
+  const area = S.area || 'mindset';
+  const options = msgs[area] || msgs.mindset;
+  const msg = options[S.currentModule % options.length];
+
+  typEl.classList.remove('show');
+  txtEl.style.display = 'block';
+  txtEl.textContent = msg;
+}
+
+
+/* ════════════════════════════════════════════
+   SESSION SCREEN
+════════════════════════════════════════════ */
+function renderSessionScreen() {
+  const a = AREAS[S.area];
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const hero = document.getElementById('sess-hero');
+  hero.style.background = `linear-gradient(145deg, ${shadeColor(a.color,-60)}, ${shadeColor(a.color,-30)})`;
+  hero.setAttribute('data-bg-emoji', mod.emoji);
+  document.getElementById('sess-week-label').textContent = `${a.icon} ${a.label} · ${mod.week}`;
+  document.getElementById('sess-title').textContent = mod.title;
+  document.getElementById('sess-intro').textContent = mod.intro;
+
+  const savedReflection = S.reflections[S.currentModule] || '';
+  const body = document.getElementById('sess-body');
+
+  body.innerHTML = `
+    <div class="week-goal-card">
+      <div class="wg-label">🎯 Your goal for this week</div>
+      <div class="wg-text">${mod.goal}</div>
+    </div>
+
+    ${mod.concepts.map(c => `
+      <div class="concept-card">
+        <h3>${c.h}</h3>
+        ${c.body.split('\n').filter(p=>p.trim()).map(p=>'<p>'+p+'</p>').join('')}
+        ${c.callout ? '<div class="callout">'+c.callout+'</div>' : ''}
+      </div>
+    `).join('')}
+
+    <div class="reflect-card">
+      <div class="rl">💭 Reflection — Required</div>
+      <div class="rq serif">"${mod.reflection}"</div>
+      <textarea id="reflect-ta" placeholder="Write your honest answer here... (20+ characters required)" rows="4">${savedReflection}</textarea>
+      <div class="char-hint" id="char-hint">${savedReflection.length >= 20 ? '✓ Reflection saved' : savedReflection.length + '/20 minimum'}</div>
+    </div>
+
+    <div class="hw-session-card">
+      <div class="hw-session-head">
+        <span>📋 This Week's Assignments</span>
+        <span class="hw-session-count" id="hw-sess-count">0/${mod.homework.length}</span>
+      </div>
+      <div class="hw-session-note">Tap each task to check it off as you complete it.</div>
+      <div id="hw-session-list"></div>
+    </div>
+
+    <div class="affirmation-card">
+      <div class="afl">This Week's Affirmation</div>
+      <div class="aft serif">"${mod.affirmation}"</div>
+    </div>
+
+    <div id="ai-sess-note" style="margin-bottom:16px;"></div>
+  `;
+
+  // Reflection textarea live tracking
+  const ta = document.getElementById('reflect-ta');
+  const hint = document.getElementById('char-hint');
+  ta.addEventListener('input', () => {
+    S.reflections[S.currentModule] = ta.value;
+    const len = ta.value.trim().length;
+    hint.textContent = len >= 20 ? '✓ Reflection saved' : len + '/20 minimum';
+    hint.style.color = len >= 20 ? 'var(--sage-dark)' : 'var(--muted)';
+    saveState();
+    updateCompleteBtn();
+  });
+
+  renderSessionHW();
+  updateCompleteBtn();
+  loadSessionNote();
+}
+
+function renderSessionHW() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const listEl = document.getElementById('hw-session-list');
+  const countEl = document.getElementById('hw-sess-count');
+  if (!listEl) return;
+  const doneCount = mod.homework.filter(function(_,i){ return S.hw[S.currentModule+'-'+i]; }).length;
+  if (countEl) countEl.textContent = doneCount + '/' + mod.homework.length;
+
+  var rows = '';
+  mod.homework.forEach(function(hw, i) {
+    var key = S.currentModule + '-' + i;
+    var done = !!S.hw[key];
+    rows += '<div class="hw-sess-row" data-key="' + key + '">'
+          + '<div class="hw-sess-chk ' + (done?'done':'') + '">' + (done?'&#10003;':'') + '</div>'
+          + '<div class="hw-sess-lbl ' + (done?'done':'') + '">' + hw + '</div>'
+          + '</div>';
+  });
+  listEl.innerHTML = rows;
+
+  listEl.querySelectorAll('.hw-sess-row').forEach(function(row) {
+    row.addEventListener('click', function() {
+      toggleSessionHW(this.getAttribute('data-key'));
+    });
+  });
+}
+
+function toggleSessionHW(key) {
+  S.hw[key] = !S.hw[key];
+  saveState();
+  renderSessionHW();
+  renderTodayHW();
+  renderModuleStack();
+  updateCompleteBtn();
+}
+
+
+function updateCompleteBtn() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const done = S.completedModules.includes(S.currentModule);
+  const btn = document.getElementById('sess-complete-btn');
+  const gate = document.getElementById('completion-gate');
+
+  if (done) {
+    btn.textContent = '✅ Module Complete — Well Done!';
+    btn.disabled = true;
+    gate.classList.remove('show');
+    return;
+  }
+
+  const reflDone = (S.reflections[S.currentModule] || '').trim().length >= 20;
+  const hwDone = mod.homework.every((_,i) => S.hw[`${S.currentModule}-${i}`]);
+
+  if (!reflDone) {
+    gate.classList.add('show');
+    gate.querySelector('p').innerHTML = '<strong>Almost there!</strong> Complete your reflection above (20+ characters) before finishing this session. Your reflection is what makes the learning stick.';
+  } else if (!hwDone) {
+    gate.classList.add('show');
+    gate.querySelector('p').innerHTML = `<strong>Great reflection!</strong> Now complete your assignments above — check them off as you do them. Once all are done, you can complete this module. (${mod.homework.filter((_,i)=>S.hw[`${S.currentModule}-${i}`]).length}/${mod.homework.length} done)`;
+  } else {
+    gate.classList.remove('show');
+  }
+}
+
+document.getElementById('sess-body').addEventListener('change', updateCompleteBtn);
+
+function loadSessionNote() {
+  const a = AREAS[S.area];
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const el = document.getElementById('ai-sess-note');
+  if (!el) return;
+
+  // One coach note per module, keyed by area+module index
+  const notes = {
+    mindset: [
+      'The thoughts you think most often become your default reality — but defaults can be rewritten. That is exactly what this week asks of you.',
+      'A limiting belief feels like a fact because you have thought it so many times. The moment you examine it as a story rather than a truth, its power begins to dissolve.',
+      'Rituals are not about discipline. They are about signaling to your nervous system: this moment matters. Show up for yours every day this week.',
+      'Identity shift is the deepest form of change. You are not trying to act differently — you are learning to see yourself differently. Everything else follows from that.',
+    ],
+    career: [
+      'Values are not what you say matter — they are what you protect when things get hard. This week, get honest about what you are actually protecting.',
+      'A vision written in present tense and read daily rewires how you interpret every experience. Your brain starts finding evidence that it is true.',
+      'Your biggest career block is almost certainly internal, even if it feels external. The courage to look inward is the beginning of real momentum.',
+      'Systems beat motivation every time. This week you are building the structures that make your career growth independent of how you feel on any given day.',
+    ],
+    relationships: [
+      'Every external relationship pattern starts as an internal one. The work you do on yourself this week directly changes how you show up for everyone else.',
+      'Most difficult conversations fail before they begin because people speak from judgment rather than experience. NVC changes that at the root.',
+      'A boundary stated once, calmly and clearly, with no apology, is more powerful than a year of silent resentment. Practice that this week.',
+      'Vulnerability is not weakness — it is the only path to genuine intimacy. One honest moment this week can shift a relationship you have carried for years.',
+    ],
+    health: [
+      'Your body communicates constantly. Most people have learned to ignore it. This week you are learning to listen — and that changes everything.',
+      'The reason most habits fail is not lack of willpower. It is design. A habit that requires zero decision-making on a bad day is a habit that actually sticks.',
+      'Sleep and stress recovery are not rewards for productivity. They are the foundation that makes everything else possible. Treat them that way this week.',
+      'The question is never what you should stop eating or doing. It is what you can add that genuinely nourishes you. Addition crowds out what no longer serves.',
+    ],
+    finances: [
+      'Your money behavior is driven by a story formed before you were fully aware. This week you bring that story into the light — and that is where it loses its grip.',
+      'Looking at your numbers with no judgment is one of the most courageous financial acts there is. Knowledge, even uncomfortable knowledge, is power.',
+      'Financial freedom is not a number. It is a feeling of agency over your own choices. This week you are designing toward that feeling deliberately.',
+      'Abundance thinking is not naive optimism. It is a practiced orientation that literally changes the decisions you make and the opportunities you notice.',
+    ],
+    purpose: [
+      'Inherited values feel real because you have lived inside them for so long. But there is a difference between what you were taught to want and what you actually want.',
+      'Ikigai is not a formula to solve. It is a compass to orient by. Let it point you toward what feels most alive — then move in that direction.',
+      'You do not need certainty to begin designing your life intentionally. You need one honest experiment and the courage to learn from it.',
+      'Purpose is not a destination. It is a quality of attention you bring to everything you do. This week you are practicing bringing it to the ordinary moments.',
+    ],
+  };
+
+  const area = S.area || 'mindset';
+  const areaNote = notes[area] || notes.mindset;
+  const noteText = areaNote[S.currentModule % areaNote.length];
+
+  el.innerHTML = '<div class="coach-bubble"><div class="cb-label">Coach\'s Note on This Module</div><p>' + noteText + '</p></div>';
+}
+
+
+function renderSessionHW() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const listEl = document.getElementById('hw-session-list');
+  const countEl = document.getElementById('hw-sess-count');
+  if (!listEl) return;
+  const doneCount = mod.homework.filter(function(_,i){ return S.hw[S.currentModule+'-'+i]; }).length;
+  if (countEl) countEl.textContent = doneCount + '/' + mod.homework.length;
+
+  var rows = '';
+  mod.homework.forEach(function(hw, i) {
+    var key = S.currentModule + '-' + i;
+    var done = !!S.hw[key];
+    rows += '<div class="hw-sess-row" data-key="' + key + '">'
+          + '<div class="hw-sess-chk ' + (done?'done':'') + '">' + (done?'&#10003;':'') + '</div>'
+          + '<div class="hw-sess-lbl ' + (done?'done':'') + '">' + hw + '</div>'
+          + '</div>';
+  });
+  listEl.innerHTML = rows;
+
+  listEl.querySelectorAll('.hw-sess-row').forEach(function(row) {
+    row.addEventListener('click', function() {
+      toggleSessionHW(this.getAttribute('data-key'));
+    });
+  });
+}
+
+function toggleSessionHW(key) {
+  S.hw[key] = !S.hw[key];
+  saveState();
+  renderSessionHW();
+  renderTodayHW();
+  renderModuleStack();
+  updateCompleteBtn();
+}
+
+
+function updateCompleteBtn() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const done = S.completedModules.includes(S.currentModule);
+  const btn = document.getElementById('sess-complete-btn');
+  const gate = document.getElementById('completion-gate');
+
+  if (done) {
+    btn.textContent = '✅ Module Complete — Well Done!';
+    btn.disabled = true;
+    gate.classList.remove('show');
+    return;
+  }
+
+  const reflDone = (S.reflections[S.currentModule] || '').trim().length >= 20;
+  const hwDone = mod.homework.every((_,i) => S.hw[`${S.currentModule}-${i}`]);
+
+  if (!reflDone) {
+    gate.classList.add('show');
+    gate.querySelector('p').innerHTML = '<strong>Almost there!</strong> Complete your reflection above (20+ characters) before finishing this session. Your reflection is what makes the learning stick.';
+  } else if (!hwDone) {
+    gate.classList.add('show');
+    gate.querySelector('p').innerHTML = `<strong>Great reflection!</strong> Now complete your assignments above — check them off as you do them. Once all are done, you can complete this module. (${mod.homework.filter((_,i)=>S.hw[`${S.currentModule}-${i}`]).length}/${mod.homework.length} done)`;
+  } else {
+    gate.classList.remove('show');
+  }
+}
+
+document.getElementById('sess-body').addEventListener('change', updateCompleteBtn);
+
+function completeSession() {
+  const mod = CURRICULUM[S.area][S.currentModule];
+  const reflDone = (S.reflections[S.currentModule] || '').trim().length >= 20;
+  const hwDone = mod.homework.every((_,i) => S.hw[`${S.currentModule}-${i}`]);
+
+  document.getElementById('reflect-req').classList.remove('show');
+
+  if (!reflDone) {
+    document.getElementById('reflect-req').classList.add('show');
+    document.getElementById('reflect-ta').focus();
+    document.getElementById('completion-gate').classList.add('show');
+    return;
+  }
+  if (!hwDone) {
+    document.getElementById('completion-gate').classList.add('show');
+    toast('✋ Complete all assignments before finishing this module.', 3500);
+    return;
+  }
+
+  // Save reflection to journal
+  const reflection = S.reflections[S.currentModule];
+  if (reflection) {
+    S.journalEntries.unshift({
+      date: new Date().toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'}),
+      text: reflection,
+      module: mod.title,
+      week: S.currentModule + 1,
+    });
+  }
+
+  // Mark complete
+  if (!S.completedModules.includes(S.currentModule)) {
+    S.completedModules.push(S.currentModule);
+    S.sessionsCompleted++;
+    S.streak++;
+    S.dayNum += 7;
+    // Advance to next module
+    if (S.currentModule < 3) S.currentModule++;
+  }
+
+  saveState();
+  toast(`🎉 Week ${S.completedModules.length} Complete! Week ${S.currentModule+1} is now unlocked.`, 4000);
+  setupDashboard();
+  switchTab('dashboard');
+  loadCoachMsg();
+}
+
+/* ════════════════════════════════════════════
+   JOURNAL
+════════════════════════════════════════════ */
+function renderJournal() {
+  document.getElementById('journal-date-label').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric'});
+  renderEntries();
+}
+
+function renderEntries() {
+  const el = document.getElementById('entries-container');
+  if (!S.journalEntries.length) {
+    el.innerHTML = `<div style="text-align:center;padding:40px 20px;color:var(--muted);font-size:14px;font-style:italic;">Your journal entries will appear here.<br>Start writing above, or complete a session to save your reflection.</div>`;
+    return;
+  }
+  el.innerHTML = S.journalEntries.map(e => `
+    <div class="entry-item">
+      <div class="entry-date">${e.date}${e.week ? ` · Week ${e.week}` : ''}</div>
+      <div class="entry-preview">${e.text.substring(0,160)}${e.text.length>160?'…':''}</div>
+      ${e.module ? `<span class="entry-module-tag">${e.module}</span>` : ''}
+    </div>
+  `).join('');
+}
+
+function aiJournalPrompt() {
+  const area = S.area || 'mindset';
+  const week = S.currentModule;
+
+  // Extended prompts - 4 per area per week context
+  const extended = {
+    mindset: [
+      'What is the thought you keep having that you most wish you could stop believing?',
+      'Describe a moment this week when you caught yourself in an old pattern. What did you do with it?',
+      'Write about the version of yourself you are becoming. What does that person believe about themselves that you are still learning to believe?',
+      'What would change in your life if you fully trusted yourself for one month?',
+      'What is one thing you have been telling yourself is impossible that you secretly suspect might not be?',
+      'Where in your life are you still performing confidence rather than feeling it? What would it take to close that gap?',
+    ],
+    career: [
+      'Describe your ideal Tuesday afternoon in 3 years. Be specific — where are you, what are you doing, how does it feel?',
+      'What professional risk have you been avoiding that a braver version of you would take?',
+      'Who in your field inspires you most, and what specifically do they do that you want to bring into your own path?',
+      'What would you work on if you knew you could not fail and no one was watching?',
+      'What does your career look like when it is fully aligned with who you are? Not what you think you should want — what you actually want.',
+      'Write about the moment you felt most alive in your work. What was happening and what does that tell you about your path?',
+    ],
+    relationships: [
+      'Describe the quality of presence you bring to your most important relationships. Is it the presence you want to be known for?',
+      'What is something you have been meaning to say to someone that remains unsaid? Write it here first.',
+      'Where in your relationships are you performing rather than being real? What would it feel like to just be honest?',
+      'What do you need from your relationships right now that you have not asked for?',
+      'Write about a relationship that has shaped who you are most deeply — what did it teach you?',
+      'What would your closest relationship look like if both people showed up fully and honestly? What is in the way of that?',
+    ],
+    health: [
+      'How does your body feel right now — not how it looks, not how it should feel, but how it actually feels?',
+      'Describe a time you felt fully physically alive and energized. What was present that is not present now?',
+      'What is your body asking for that you keep putting off?',
+      'Write about your relationship with rest. Do you earn it or allow it? What would it mean to stop earning it?',
+      'What health habit, if you built it, would change the quality of every single day?',
+      'What would it mean to feel genuinely well — not optimized, not disciplined, but simply well and whole in your body?',
+    ],
+    finances: [
+      'What emotion comes up most when you think about your financial future? Follow it — where does it come from?',
+      'Describe what financial peace feels like to you. Not wealth — peace. What does that day-to-day reality look like?',
+      'Write about a financial decision you regret. What story were you living in when you made it?',
+      'What would you do differently with your money if you genuinely believed you had enough?',
+      'Finish this sentence and keep writing: "The thing I am most afraid to look at in my finances is..."',
+      'What does financial freedom mean to you personally — not the generic definition, but your specific version of it?',
+    ],
+    purpose: [
+      'What would you regret most if your life stayed exactly as it is for 5 more years?',
+      'Describe the feeling of being most fully yourself — most alive, most present, most you. When does that happen?',
+      'What do you keep coming back to, again and again, that the practical part of you keeps talking you out of?',
+      'If your life had a theme — a throughline someone would notice from the outside — what would it be?',
+      'Write about a moment when you felt your life had real meaning. What was present? What does that tell you?',
+      'What is the most purposeful version of your ordinary Tuesday? Not a fantasy — a real, lived, intentional day.',
+    ],
+  };
+
+  const prompts = extended[area] || extended.mindset;
+  // Pick based on week + random offset for variety
+  const idx = (week * 2 + Math.floor(Math.random() * 2)) % prompts.length;
+  const prompt = prompts[idx];
+
+  const ta = document.getElementById('journal-compose');
+  ta.placeholder = prompt;
+  ta.focus();
+}
+
+
+function saveEntry() {
+  const v = document.getElementById('journal-compose').value.trim();
+  if (!v) return;
+  S.journalEntries.unshift({ date: new Date().toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric'}), text:v, module:null, week:null });
+  saveState();
+  document.getElementById('journal-compose').value = '';
+  renderEntries();
+  toast('Entry saved ✓');
+}
+
+/* ════════════════════════════════════════════
+   PROGRESS
+════════════════════════════════════════════ */
+function renderProgress() {
+  const a = AREAS[S.area];
+  const cur = CURRICULUM[S.area];
+  const el = document.getElementById('prog-body');
+
+  const avgScore = Object.values(S.scaleAnswers).reduce((a,b)=>a+b,0)/Math.max(1,Object.values(S.scaleAnswers).length);
+  const journalCount = S.journalEntries.length;
+  const hwTotal = cur.reduce((t,m) => t + m.homework.length, 0);
+  const hwDone = Object.values(S.hw).filter(Boolean).length;
+
+  el.innerHTML = `
+    <div class="stat-grid">
+      <div class="stat-box"><div class="sv">${S.sessionsCompleted}</div><div class="sl">Sessions Done</div></div>
+      <div class="stat-box"><div class="sv">${S.streak}</div><div class="sl">Day Streak 🔥</div></div>
+      <div class="stat-box"><div class="sv">${journalCount}</div><div class="sl">Journal Entries</div></div>
+    </div>
+
+    <div class="section-label">30-DAY TRANSFORMATION PROGRESS</div>
+    <div class="transformation-card">
+      <h3>Module Progress</h3>
+      ${cur.map((m,i) => {
+        const done = S.completedModules.includes(i);
+        const active = i === S.currentModule;
+        const pct = done ? 100 : (active ? getModuleProgress(i) : 0);
+        return `
+          <div class="trans-row">
+            <div class="trans-area-icon" style="background:${done?'#E8F5E9':AREAS[S.area].bg}">${done?'✅':m.emoji}</div>
+            <div class="trans-bar-wrap">
+              <div class="trans-label">${m.title} <span style="color:var(--muted);font-weight:400;font-size:11px;">${m.week}</span></div>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <div class="trans-bar-bg" style="flex:1"><div class="trans-bar-fill" style="width:${pct}%;background:${AREAS[S.area].color}"></div></div>
+                <span class="trans-pct">${pct}%</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+
+    <div class="section-label">ASSIGNMENT COMPLETION</div>
+    <div class="journey-card" style="margin-bottom:24px;">
+      <div class="jc-top">
+        <div><div class="jc-title">Total Assignments</div><div class="jc-sub">Across all modules</div></div>
+        <div class="jc-pct" style="font-size:22px;">${hwDone}/${hwTotal}</div>
+      </div>
+      <div class="journey-track"><div class="journey-fill" style="width:${hwTotal?Math.round(hwDone/hwTotal*100):0}%"></div></div>
+    </div>
+
+    <div class="section-label">ACHIEVEMENTS</div>
+    <div class="achieve-list">
+      ${[
+        { icon:'🌱', title:'First Step', desc:'Started your 30-day journey', earned: true },
+        { icon:'📝', title:'Self-Aware', desc:'Completed the full assessment', earned: true },
+        { icon:'📖', title:'Student of Self', desc:'Completed Week 1', earned: S.completedModules.includes(0) },
+        { icon:'🔄', title:'Midpoint', desc:'Completed Weeks 1 and 2', earned: S.completedModules.includes(1) },
+        { icon:'⚡', title:'Three Down', desc:'Completed Weeks 1, 2, and 3', earned: S.completedModules.includes(2) },
+        { icon:'🏆', title:'30-Day Graduate', desc:'Completed the full journey', earned: S.completedModules.length === 4 },
+        { icon:'✍️', title:'Reflective Mind', desc:'Wrote 3 journal entries', earned: journalCount >= 3 },
+        { icon:'🔥', title:'On Fire', desc:'Maintained a 3-session streak', earned: S.streak >= 3 },
+        { icon:'✅', title:'Action Taker', desc:'Completed 10 assignments', earned: hwDone >= 10 },
+      ].map(ac => `
+        <div class="achieve-row ${ac.earned?'':'achieve-locked'}">
+          <div class="achieve-icon">${ac.icon}</div>
+          <div class="achieve-text">
+            <h4>${ac.title}</h4>
+            <p>${ac.desc}${ac.earned?' — Earned!':' — Keep going'}</p>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+/* ════════════════════════════════════════════
+   UTILITIES
+════════════════════════════════════════════ */
+function shadeColor(hex, pct) {
+  let r = parseInt(hex.slice(1,3),16);
+  let g = parseInt(hex.slice(3,5),16);
+  let b = parseInt(hex.slice(5,7),16);
+  r = Math.max(0,Math.min(255, r + pct)); g = Math.max(0,Math.min(255, g + pct)); b = Math.max(0,Math.min(255, b + pct));
+  return `#${r.toString(16).padStart(2,'0')}${g.toString(16).padStart(2,'0')}${b.toString(16).padStart(2,'0')}`;
+}
+
+// Sync session complete btn when HW changes via dashboard
+document.addEventListener('click', (e) => {
+  if (e.target.closest('#sess-body')) {
+    setTimeout(updateCompleteBtn, 100);
+  }
+});
+
+function confirmReset() {
+  if (confirm('Start a new journey? Your current progress will be cleared.')) {
+    clearState();
+    go('screen-welcome');
+  }
+}
+
+// ── ON LOAD: resume saved session or show welcome ──
+(function() {
+  var hasSession = loadState();
+  if (hasSession && S.name && S.area) {
+    // Returning user — go straight to dashboard
+    setupDashboard();
+    setActiveNav('dashboard');
+    go('screen-dashboard');
+    loadCoachMsg();
+  } else {
+    go('screen-welcome');
+  }
+})();
+
+</script>
+</body>
+</html>
